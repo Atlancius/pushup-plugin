@@ -1,0 +1,23 @@
+{
+  "name": "pushup",
+  "displayName": "Pushup",
+  "version": "1.0.5",
+  "description": "Pousse le design d'un site existant vers une expérience immersive, passe par passe, sur branche, avec validation visuelle.",
+  "author": { "name": "Jeff Martini" },
+  "repository": "https://github.com/Atlancius/pushup-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["design", "animation", "scroll", "webgl", "immersif", "wizard"],
+  "userConfig": {
+    "catalogue_dir": {
+      "type": "directory",
+      "title": "Catalogue de recettes personnel",
+      "description": "Dossier de recettes à ajouter au catalogue Pushup (optionnel)."
+    },
+    "captures_auto": {
+      "type": "boolean",
+      "title": "Captures automatiques",
+      "description": "Proposer l'installation de Playwright dans le dossier de données du plugin pour les captures avant/après.",
+      "default": true
+    }
+  }
+}

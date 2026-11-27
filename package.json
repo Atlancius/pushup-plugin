@@ -1,0 +1,15 @@
+{
+  "name": "pushup",
+  "version": "1.0.5",
+  "private": true,
+  "description": "Plugin Claude Code Pushup : outillage et tests. Aucune dépendance d'exécution.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:ci": "node --test \"test/*.test.mjs\"",
+    "catalogue": "node scripts/catalogue.mjs build",
+    "validate": "claude plugin validate --strict . && claude plugin validate --strict .claude-plugin/plugin.json"
+  }
+}

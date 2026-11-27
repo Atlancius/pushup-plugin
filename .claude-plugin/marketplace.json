@@ -1,0 +1,14 @@
+{
+  "name": "pushup",
+  "owner": {
+    "name": "Jeff Martini"
+  },
+  "description": "Marketplace du plugin Pushup.",
+  "plugins": [
+    {
+      "name": "pushup",
+      "source": "./",
+      "description": "Pousse le design d'un site existant vers une expérience immersive, passe par passe, sur branche, avec validation visuelle."
+    }
+  ]
+}

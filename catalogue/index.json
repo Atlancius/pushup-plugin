@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "total": 56,
+  "par_axe": {
+    "typo-da": 16,
+    "scroll-motion": 16,
+    "micro": 13,
+    "3d-shaders": 11
+  },
+  "recettes": [
+    {
+      "id": "21st-ruixen-ui-tilted-grid-hero",
+      "titre": "Hero Tilted Grid Hero (Ruixen)",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "futuriste",
+        "cinematique",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "moyen",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@ruixen.ui/components/tilted-grid-hero",
+      "fichier": "catalogue/3d-shaders/21st-ruixen-ui-tilted-grid-hero.md"
+    },
+    {
+      "id": "st-image-tunnel",
+      "titre": "Image Tunnel",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "futuriste",
+        "ludique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "moyen",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-image-tunnel.md"
+    },
+    {
+      "id": "st-shader-flow",
+      "titre": "Shader Flow",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "organique",
+        "cinematique",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/shaders",
+      "fichier": "catalogue/3d-shaders/st-shader-flow.md"
+    },
+    {
+      "id": "st-shader-halftone",
+      "titre": "Shader Halftone",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "brutal",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/shaders",
+      "fichier": "catalogue/3d-shaders/st-shader-halftone.md"
+    },
+    {
+      "id": "st-shader-mesh",
+      "titre": "Shader Mesh",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "organique",
+        "luxe",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/shaders",
+      "fichier": "catalogue/3d-shaders/st-shader-mesh.md"
+    },
+    {
+      "id": "st-tilt-carousel",
+      "titre": "Tilt Carousel",
+      "axe": "3d-shaders",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "ludique",
+        "luxe",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "moyen",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-tilt-carousel.md"
+    },
+    {
+      "id": "st-fluted-glass",
+      "titre": "Fluted Glass",
+      "axe": "3d-shaders",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "luxe",
+        "cinematique",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-fluted-glass.md"
+    },
+    {
+      "id": "st-light-cove",
+      "titre": "Light Cove",
+      "axe": "3d-shaders",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "futuriste"
+      ],
+      "dependances": [
+        "three"
+      ],
+      "poids_js_kb": 160,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-light-cove.md"
+    },
+    {
+      "id": "st-noise-blobs",
+      "titre": "Noise Blobs",
+      "axe": "3d-shaders",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "organique",
+        "ludique",
+        "futuriste"
+      ],
+      "dependances": [
+        "three"
+      ],
+      "poids_js_kb": 160,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-noise-blobs.md"
+    },
+    {
+      "id": "st-particle-globe",
+      "titre": "Particle Globe",
+      "axe": "3d-shaders",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "technique",
+        "futuriste",
+        "cinematique"
+      ],
+      "dependances": [
+        "three"
+      ],
+      "poids_js_kb": 160,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/3d-shaders/st-particle-globe.md"
+    },
+    {
+      "id": "st-shader-aurora",
+      "titre": "Shader Aurora",
+      "axe": "3d-shaders",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "futuriste",
+        "organique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 4,
+      "cout_mobile": "eleve",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/shaders",
+      "fichier": "catalogue/3d-shaders/st-shader-aurora.md"
+    },
+    {
+      "id": "21st-designali-in-shiny-button",
+      "titre": "bouton Shiny Button (Ali Imam)",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "futuriste",
+        "technique",
+        "luxe"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@designali-in/components/shiny-button",
+      "fichier": "catalogue/micro/21st-designali-in-shiny-button.md"
+    },
+    {
+      "id": "21st-reuno-ui-pearl-button",
+      "titre": "Bouton Pearl Button (reuno-ui)",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "luxe",
+        "chaleureux",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@reuno-ui/components/pearl-button",
+      "fichier": "catalogue/micro/21st-reuno-ui-pearl-button.md"
+    },
+    {
+      "id": "st-hover-list",
+      "titre": "Hover List",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "minimal",
+        "luxe"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-hover-list.md"
+    },
+    {
+      "id": "st-hover-tabs",
+      "titre": "Hover Tabs",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "minimal",
+        "editorial",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-hover-tabs.md"
+    },
+    {
+      "id": "st-showcase-card",
+      "titre": "Showcase Card",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "minimal",
+        "luxe",
+        "editorial"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-showcase-card.md"
+    },
+    {
+      "id": "st-step-accordion",
+      "titre": "Step Accordion",
+      "axe": "micro",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "minimal",
+        "technique",
+        "chaleureux"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-step-accordion.md"
+    },
+    {
+      "id": "21st-iamsatish4564-eclipse-button",
+      "titre": "Bouton magnétique Eclipse Button (iamsatish4564)",
+      "axe": "micro",
+      "niveau": "affirme",
+      "familles": [
+        "react"
+      ],
+      "ambiances": [
+        "ludique",
+        "minimal",
+        "technique"
+      ],
+      "dependances": [
+        "motion"
+      ],
+      "poids_js_kb": 35,
+      "cout_mobile": "moyen",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@iamsatish4564/components/eclipse-button",
+      "fichier": "catalogue/micro/21st-iamsatish4564-eclipse-button.md"
+    },
+    {
+      "id": "st-card-folder",
+      "titre": "Card Folder",
+      "axe": "micro",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "ludique",
+        "editorial",
+        "chaleureux"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-card-folder.md"
+    },
+    {
+      "id": "st-expanded-cards",
+      "titre": "Expanded Cards",
+      "axe": "micro",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "editorial",
+        "luxe"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-expanded-cards.md"
+    },
+    {
+      "id": "st-liquid-glass-button",
+      "titre": "Liquid Glass Button",
+      "axe": "micro",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "futuriste",
+        "luxe",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-liquid-glass-button.md"
+    },
+    {
+      "id": "st-morph-pill-card",
+      "titre": "Morph Pill Card",
+      "axe": "micro",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "ludique",
+        "technique",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-morph-pill-card.md"
+    },
+    {
+      "id": "st-eye-button",
+      "titre": "Eye Button",
+      "axe": "micro",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "ludique",
+        "brutal",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-eye-button.md"
+    },
+    {
+      "id": "st-image-trail",
+      "titre": "Image Trail",
+      "axe": "micro",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "brutal",
+        "ludique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/micro/st-image-trail.md"
+    },
+    {
+      "id": "apparition-au-scroll-css",
+      "titre": "Apparitions au scroll en CSS pur",
+      "axe": "scroll-motion",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "minimal",
+        "organique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "contenu affiché directement dans son état final",
+      "sans_js": "entièrement CSS ; sans support, contenu visible sans animation",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/apparition-au-scroll-css.md"
+    },
+    {
+      "id": "barre-progression-lecture",
+      "titre": "Barre de progression de lecture",
+      "axe": "scroll-motion",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "minimal",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 1,
+      "cout_mobile": "faible",
+      "reduced_motion": "barre masquée : indicateur décoratif, la page reste identique",
+      "sans_js": "CSS scroll() si supporté ; sinon barre absente, aucun contenu perdu",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/barre-progression-lecture.md"
+    },
+    {
+      "id": "parallaxe-douce",
+      "titre": "Parallaxe douce en CSS",
+      "axe": "scroll-motion",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "organique",
+        "luxe",
+        "chaleureux"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "images et décors restent fixes dans leur cadre",
+      "sans_js": "entièrement CSS ; sans support, image statique légèrement recadrée",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/parallaxe-douce.md"
+    },
+    {
+      "id": "st-parallax-row",
+      "titre": "Parallax Row",
+      "axe": "scroll-motion",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "organique",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-parallax-row.md"
+    },
+    {
+      "id": "defilement-horizontal-epingle",
+      "titre": "Galerie horizontale pilotée par le scroll",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "editorial",
+        "luxe",
+        "futuriste"
+      ],
+      "dependances": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 44,
+      "cout_mobile": "faible",
+      "reduced_motion": "cartes en liste verticale native",
+      "sans_js": "liste verticale de cartes, tout le contenu accessible",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/defilement-horizontal-epingle.md"
+    },
+    {
+      "id": "section-epinglee-etapes",
+      "titre": "Section épinglée en étapes",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "technique",
+        "editorial",
+        "futuriste",
+        "minimal"
+      ],
+      "dependances": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 44,
+      "cout_mobile": "faible",
+      "reduced_motion": "étapes empilées les unes sous les autres, sans épinglage",
+      "sans_js": "liste ordonnée normale, toutes les étapes visibles",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/section-epinglee-etapes.md"
+    },
+    {
+      "id": "st-intro-loader",
+      "titre": "Intro Loader",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "brutal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-intro-loader.md"
+    },
+    {
+      "id": "st-scroll-index",
+      "titre": "Scroll Index",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "luxe",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-scroll-index.md"
+    },
+    {
+      "id": "st-step-path",
+      "titre": "Step Path",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "technique",
+        "editorial",
+        "chaleureux"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-step-path.md"
+    },
+    {
+      "id": "texte-revele-par-lignes",
+      "titre": "Titres révélés ligne par ligne",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "luxe",
+        "cinematique",
+        "minimal"
+      ],
+      "dependances": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 51,
+      "cout_mobile": "faible",
+      "reduced_motion": "titre affiché entier, sans découpe ni mouvement",
+      "sans_js": "titre HTML normal, entièrement lisible",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/texte-revele-par-lignes.md"
+    },
+    {
+      "id": "transitions-de-page",
+      "titre": "Transitions entre pages (View Transitions)",
+      "axe": "scroll-motion",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "minimal",
+        "editorial",
+        "luxe",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "navigation instantanée, sans transition",
+      "sans_js": "MPA : entièrement CSS ; sans support, navigation normale",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/transitions-de-page.md"
+    },
+    {
+      "id": "hero-zoom-au-scroll",
+      "titre": "Hero qui s'ouvre au scroll",
+      "axe": "scroll-motion",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "futuriste",
+        "editorial"
+      ],
+      "dependances": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 44,
+      "cout_mobile": "moyen",
+      "reduced_motion": "hero statique : image pleine, titre visible",
+      "sans_js": "hero classique, image et titre visibles",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/hero-zoom-au-scroll.md"
+    },
+    {
+      "id": "narration-couleur-par-section",
+      "titre": "Narration par la couleur, section après section",
+      "axe": "scroll-motion",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "cinematique",
+        "chaleureux",
+        "ludique"
+      ],
+      "dependances": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 44,
+      "cout_mobile": "faible",
+      "reduced_motion": "chaque section garde sa propre palette, changement net sans fondu",
+      "sans_js": "chaque section affiche sa palette en aplat",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/narration-couleur-par-section.md"
+    },
+    {
+      "id": "scroll-fluide-lenis",
+      "titre": "Scroll fluide Lenis sur ordinateur",
+      "axe": "scroll-motion",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "editorial",
+        "futuriste"
+      ],
+      "dependances": [
+        "lenis",
+        "gsap",
+        "@gsap/react"
+      ],
+      "poids_js_kb": 49,
+      "cout_mobile": "faible",
+      "reduced_motion": "scroll natif du navigateur, Lenis non chargé",
+      "sans_js": "scroll natif du navigateur",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/scroll-motion/scroll-fluide-lenis.md"
+    },
+    {
+      "id": "st-marble-scroll",
+      "titre": "Marble Scroll",
+      "axe": "scroll-motion",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "luxe",
+        "organique",
+        "cinematique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-marble-scroll.md"
+    },
+    {
+      "id": "st-zoom-reveal",
+      "titre": "Zoom Reveal",
+      "axe": "scroll-motion",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/scroll-motion/st-zoom-reveal.md"
+    },
+    {
+      "id": "echelle-typo-fluide",
+      "titre": "Échelle typographique fluide",
+      "axe": "typo-da",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "minimal",
+        "luxe"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/echelle-typo-fluide.md"
+    },
+    {
+      "id": "grain-et-texture",
+      "titre": "Grain et texture",
+      "axe": "typo-da",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "organique",
+        "editorial",
+        "chaleureux"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "grain fixe par défaut ; la variante animée est coupée sous prefers-reduced-motion: reduce",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/grain-et-texture.md"
+    },
+    {
+      "id": "paire-serif-sans-editoriale",
+      "titre": "Paire serif et sans éditoriale",
+      "axe": "typo-da",
+      "niveau": "subtil",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "luxe",
+        "chaleureux",
+        "minimal"
+      ],
+      "dependances": [
+        "@fontsource-variable/source-serif-4",
+        "@fontsource-variable/public-sans"
+      ],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/paire-serif-sans-editoriale.md"
+    },
+    {
+      "id": "21st-designali-in-animated-text",
+      "titre": "animation de texte Animated Text (Ali Imam)",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "brutal",
+        "ludique",
+        "editorial"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@designali-in/components/animated-text",
+      "fichier": "catalogue/typo-da/21st-designali-in-animated-text.md"
+    },
+    {
+      "id": "21st-dillionverma-morphing-text",
+      "titre": "Animation de texte Morphing Text (Dillion Verma)",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "futuriste",
+        "organique",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@dillionverma/components/morphing-text",
+      "fichier": "catalogue/typo-da/21st-dillionverma-morphing-text.md"
+    },
+    {
+      "id": "etiquettes-capitales-et-filets",
+      "titre": "Étiquettes en capitales et filets",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "technique",
+        "luxe",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/etiquettes-capitales-et-filets.md"
+    },
+    {
+      "id": "grille-editoriale-asymetrique",
+      "titre": "Grille éditoriale asymétrique",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "minimal",
+        "luxe",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/grille-editoriale-asymetrique.md"
+    },
+    {
+      "id": "sombre-lumineux",
+      "titre": "Sombre lumineux",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "cinematique",
+        "luxe",
+        "futuriste",
+        "technique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/sombre-lumineux.md"
+    },
+    {
+      "id": "st-focus-reveal",
+      "titre": "Focus Reveal",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "cinematique",
+        "minimal"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/typo-da/st-focus-reveal.md"
+    },
+    {
+      "id": "st-team-roster",
+      "titre": "Team Roster",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "luxe",
+        "cinematique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/typo-da/st-team-roster.md"
+    },
+    {
+      "id": "titres-geants-debordants",
+      "titre": "Titres géants débordants",
+      "axe": "typo-da",
+      "niveau": "affirme",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "editorial",
+        "brutal",
+        "cinematique",
+        "luxe"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "aucun mouvement : rien à adapter",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/titres-geants-debordants.md"
+    },
+    {
+      "id": "21st-edwinvakayil-text-inertia",
+      "titre": "Animation de texte Text Inertia (Edwin Vakayil)",
+      "axe": "typo-da",
+      "niveau": "spectaculaire",
+      "familles": [
+        "react"
+      ],
+      "ambiances": [
+        "ludique",
+        "brutal",
+        "futuriste"
+      ],
+      "dependances": [
+        "motion"
+      ],
+      "poids_js_kb": 35,
+      "cout_mobile": "moyen",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée d'un composant 21st.dev ; licence de l'auteur, lien vers la source requis",
+      "source": "https://21st.dev/@edwinvakayil/components/text-inertia",
+      "fichier": "catalogue/typo-da/21st-edwinvakayil-text-inertia.md"
+    },
+    {
+      "id": "bandeau-typo-defilant",
+      "titre": "Bandeau typographique défilant",
+      "axe": "typo-da",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "brutal",
+        "ludique",
+        "editorial",
+        "cinematique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 1,
+      "cout_mobile": "faible",
+      "reduced_motion": "bandeau immobile : une seule copie du texte, qui passe à la ligne",
+      "sans_js": "défilement en CSS pur avec pause au survol ; le bouton pause n'apparaît qu'avec JS",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/bandeau-typo-defilant.md"
+    },
+    {
+      "id": "contour-et-plein-en-fusion",
+      "titre": "Contour et plein en fusion",
+      "axe": "typo-da",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "brutal",
+        "editorial",
+        "cinematique",
+        "futuriste"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "glissement au défilement désactivé : titre fixe, inversion de couleurs conservée",
+      "sans_js": "entièrement CSS, rien à adapter",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/contour-et-plein-en-fusion.md"
+    },
+    {
+      "id": "police-variable-au-pointeur",
+      "titre": "Police variable au pointeur",
+      "axe": "typo-da",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "ludique",
+        "futuriste",
+        "technique",
+        "editorial"
+      ],
+      "dependances": [
+        "@fontsource-variable/roboto-flex"
+      ],
+      "poids_js_kb": 1,
+      "cout_mobile": "faible",
+      "reduced_motion": "effet non initialisé : titre statique en graisse normale",
+      "sans_js": "titre statique lisible, lettres non découpées",
+      "licence": "Pushup",
+      "source": null,
+      "fichier": "catalogue/typo-da/police-variable-au-pointeur.md"
+    },
+    {
+      "id": "st-particle-text",
+      "titre": "Particle Text",
+      "axe": "typo-da",
+      "niveau": "spectaculaire",
+      "familles": [
+        "html",
+        "react",
+        "vue",
+        "svelte",
+        "astro"
+      ],
+      "ambiances": [
+        "futuriste",
+        "technique",
+        "ludique"
+      ],
+      "dependances": [],
+      "poids_js_kb": 0,
+      "cout_mobile": "faible",
+      "reduced_motion": "à garantir à l'implémentation : état final statique sous prefers-reduced-motion (garde-fous Pushup)",
+      "sans_js": "à garantir à l'implémentation : contenu visible et utilisable sans JS",
+      "licence": "Recette dérivée de Scrolltide (catalogue de Jeff Martini) ; usage soumis aux CGU Scrolltide",
+      "source": "https://www.scrolltide.co/components",
+      "fichier": "catalogue/typo-da/st-particle-text.md"
+    }
+  ]
+}

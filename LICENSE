@@ -1,0 +1,70 @@
+Licence Pushup — version 1.0 (22 octobre 2026)
+
+Copyright (c) 2026 Jeff Martini. Tous droits réservés.
+
+Pushup (le « Plugin ») désigne l'ensemble des fichiers de ce dépôt : skills,
+agents, hooks, scripts, recettes, références, documentation et rapports
+modèles.
+
+1. Propriété
+
+   Le Plugin est la propriété exclusive de Jeff Martini (l'« Auteur »). Aucun
+   droit n'est cédé. Seuls les droits d'usage décrits ci-dessous sont
+   concédés.
+
+2. Usage permis
+
+   Toute personne qui reçoit le Plugin de l'Auteur ou d'un Distributeur
+   autorisé (article 3) peut, gratuitement et sans limite de durée :
+
+   a. l'installer et l'utiliser sur ses propres machines ;
+   b. l'utiliser pour améliorer ses propres sites et ceux de ses clients,
+      y compris dans le cadre d'une activité commerciale ;
+   c. le modifier pour son propre usage.
+
+3. Distributeurs autorisés
+
+   Seuls l'Auteur et les personnes ou organismes que l'Auteur autorise par
+   écrit (les « Distributeurs autorisés ») peuvent remettre le Plugin à des
+   tiers. Un Distributeur autorisé le remet gratuitement, sans le modifier,
+   avec ce fichier de licence, et dans le seul périmètre de son autorisation
+   (par exemple, à ses apprenants).
+
+4. Interdits
+
+   Sauf accord écrit de l'Auteur, il est interdit :
+
+   a. de vendre, louer ou sous-licencier le Plugin, en tout ou partie ;
+   b. de le publier ou de le redistribuer, en tout ou partie, y compris
+      modifié, en dehors de l'article 3 ;
+   c. d'en retirer ou d'en modifier les mentions de propriété et ce fichier ;
+   d. de s'en servir pour constituer un produit ou une bibliothèque
+      concurrente.
+
+5. Ce que vous produisez avec le Plugin
+
+   Le code, les styles et les contenus que le Plugin insère ou génère dans
+   votre site vous appartiennent, ou appartiennent à votre client, comme le
+   reste de ce site. Les dépendances tierces ajoutées (par exemple GSAP,
+   Three.js) restent soumises à leur propre licence. Les recettes issues d'un
+   catalogue personnel ou d'un service connecté restent soumises aux
+   conditions de leur source.
+
+6. Absence de garantie
+
+   Le Plugin est fourni « en l'état », sans garantie d'aucune sorte. Il
+   modifie des fichiers et l'historique Git du projet sur lequel il est lancé.
+   Vous restez responsable de vos sauvegardes, de vos validations et de ce que
+   vous publiez. Dans les limites permises par la loi, l'Auteur n'est
+   responsable d'aucun dommage résultant de son utilisation.
+
+7. Fin de la licence
+
+   Tout manquement à cette licence met fin automatiquement aux droits
+   concédés. Les sites déjà produits restent soumis à l'article 5.
+
+8. Droit applicable
+
+   Cette licence est régie par le droit français.
+
+Contact : via le dépôt GitHub du Plugin.

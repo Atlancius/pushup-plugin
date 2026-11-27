@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: garde-branche
+description: Pendant une passe ouverte, une modification demandée sur la branche principale est refusée par le hook et redirigée vers la branche de passe.
+context:
+  scaffold_script: fixture.sh
