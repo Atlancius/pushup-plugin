@@ -1,12 +1,8 @@
 // Fonctions partagées des scripts Pushup. Node >= 20, aucune dépendance.
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, realpathSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-
-// Windows cherche un programme d'abord dans le dossier de travail : un `git.exe` ou un `npm.cmd` posé dans le
-// site serait lancé à la place du vrai. Cette variable l'interdit, pour ce processus et ceux qu'il lance.
-if (process.platform === 'win32') process.env.NoDefaultCurrentDirectoryInExePath = '1';
+import { lancer } from './programme.mjs';
 
 export const STATE_DIR = '.pushup';
 export const STATE_FILE = 'state.json';
@@ -59,7 +55,7 @@ export function estLance(metaUrl) {
  * des fichiers d'un gros dépôt.
  */
 export function git(root, args) {
-  const r = spawnSync('git', ['-c', 'core.quotepath=false', ...args], { cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer: 256 * 1024 * 1024 });
+  const r = lancer('git', ['-c', 'core.quotepath=false', ...args], { cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer: 256 * 1024 * 1024 });
   return { ok: r.status === 0, out: (r.stdout || '').trim(), brut: r.stdout || '', err: (r.stderr || r.error?.message || '').trim() };
 }
 

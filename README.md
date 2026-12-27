@@ -134,7 +134,7 @@ npm run catalogue
 npm run validate
 ```
 
-- `npm test` : 39 tests Node sans dépendance, dont un parcours complet de bout en bout. Ils tournent sous Windows, macOS et Linux à chaque envoi sur GitHub. Avec `PUSHUP_TEST_PLAYWRIGHT_DATA=<dossier contenant capture/node_modules/playwright>`, le test de détection de débordement tourne aussi dans un vrai navigateur.
+- `npm test` : 42 tests Node sans dépendance, dont un parcours complet de bout en bout. Ils tournent sous Windows, macOS et Linux à chaque envoi sur GitHub. Avec `PUSHUP_TEST_PLAYWRIGHT_DATA=<dossier contenant capture/node_modules/playwright>`, le test de détection de débordement tourne aussi dans un vrai navigateur.
 - `npm run catalogue` : valide les recettes et régénère `catalogue/index.json`.
 - `npm run validate` : `claude plugin validate --strict`.
 - `.\tools\run-evals.ps1` (Windows) : lance les 6 cas d'eval du dossier `evals/`, avec et sans plugin (appels de modèle facturés à ton compte, environ 3 $). Le script place le Bash de Git avant celui de WSL, sinon les scripts de préparation échouent. Ailleurs : `claude plugin eval . --trust-plugin --scaffold --allow-tools Edit Write`. Aucun cas n'accorde `Bash`, refusé sous Windows natif faute de bac à sable.

@@ -10,10 +10,7 @@
 // doit pas disparaître silencieusement.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname, join, relative, isAbsolute, sep } from 'node:path';
-import { spawnSync } from 'node:child_process';
-
-// Windows lancerait sinon un `git.exe` posé dans le site à la place du vrai (même protection que lib.mjs).
-if (process.platform === 'win32') process.env.NoDefaultCurrentDirectoryInExePath = '1';
+import { lancer } from './programme.mjs';
 
 function deny(reason) {
   process.stdout.write(JSON.stringify({
@@ -63,7 +60,7 @@ function controler(target, cwd) {
   const open = Array.isArray(state.passes) ? state.passes.find((p) => p && p.statut === 'ouverte') : null;
   if (!open) return;
 
-  const r = spawnSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: root, encoding: 'utf8', windowsHide: true });
+  const r = lancer('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: root, encoding: 'utf8', windowsHide: true });
   const branch = r.status === 0 ? r.stdout.trim() : null;
   if (branch && branch === state.branche_cible) {
     deny(`Pushup : la passe « ${open.id} » est ouverte, mais tu es sur la branche cible « ${branch} ». Bascule sur « ${open.branche} » (git switch ${open.branche}) avant de modifier le site. Rien ne s'écrit sur ${branch} sans validation.`);

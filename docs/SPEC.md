@@ -3,7 +3,7 @@
 > Plugin Claude Code qui pousse le design d'un site existant vers une expérience immersive, par un wizard interactif, une passe à la fois, sur branche séparée, avec validation visuelle avant chaque fusion.
 
 - Auteur et propriétaire : Jeff Martini.
-- Statut : livré, version 1.1.0.
+- Statut : livré, version 1.1.1.
 - Date : 2026-10-22, révisée le 2026-12-27.
 - Distribution : dépôt public `Atlancius/pushup-plugin`. Licence propriétaire (fichier `LICENSE`) : l'auteur accorde le droit de partage par autorisation écrite séparée.
 - Aucune référence à une formation, un organisme ou une marque tierce dans le plugin.
@@ -194,6 +194,7 @@ pushup/
 │  └─ hooks.json              # garde de branche
 ├─ scripts/                   # Node ≥ 20, aucune dépendance
 │  ├─ lib.mjs                 # utilitaires partagés
+│  ├─ programme.mjs           # lancer un programme du PATH, jamais celui du dossier courant (Windows)
 │  ├─ state.mjs               # lecture/écriture validée de state.json
 │  ├─ detect-stack.mjs
 │  ├─ preview.mjs             # start | status | stop
@@ -232,7 +233,7 @@ Pas de dossier `bin/`, pour garder la compatibilité avec une installation via c
 {
   "name": "pushup",
   "displayName": "Pushup",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Pousse le design d'un site existant vers une expérience immersive, passe par passe, sur branche, avec validation visuelle.",
   "author": { "name": "Jeff Martini" },
   "repository": "https://github.com/Atlancius/pushup-plugin",

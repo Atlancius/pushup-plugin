@@ -1,10 +1,11 @@
-// Défauts corrigés en 1.1.0 : chaque test échoue sur la version 1.0.5.
+// Défauts corrigés depuis la version 1.0.5 : chaque test échoue sur la version qui avait le défaut.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync, chmodSync } from 'node:fs';
 import { request } from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
 import { delimiter, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { site, run, git, hookEvent, write, append, read, commitAll, tempDir, ROOT, SCRIPTS } from './helpers.mjs';
 
 const WIN = process.platform === 'win32';
@@ -295,6 +296,23 @@ test('un git.exe posé dans le site n\'est jamais lancé', { skip: !WIN && 'prop
   const env = { NoDefaultCurrentDirectoryInExePath: undefined };
   assert.match(run('guard-branch.mjs', [], { cwd: dir, input: hookEvent(dir, 'index.html'), env }).stdout, /deny/, 'la garde lit la vraie branche');
   assert.equal(run('check-guardrails.mjs', ['--tout', '--root', dir], { cwd: dir, env }).json.erreur, undefined);
+});
+
+test('le serveur de dev reçoit la variable de Windows telle que la personne l\'avait', { skip: !WIN && 'propre à Windows' }, () => {
+  const CLE = 'NoDefaultCurrentDirectoryInExePath';
+  // Deux processus d'affilée, comme preview.mjs start puis supervise.
+  const code = `import { spawnSync } from 'node:child_process';
+    const { envDuSite } = await import(process.argv[1]);
+    if (process.argv[2]) { const e = envDuSite(); console.log(JSON.stringify([process.env.${CLE}, e.${CLE}, Object.keys(e).filter((k) => k.startsWith('PUSHUP_GARDE'))])); }
+    else process.stdout.write(spawnSync(process.execPath, ['--input-type=module', '-e', process.env.CODE, process.argv[1], 'fils'], { encoding: 'utf8' }).stdout);`;
+  const lu = (avant) => {
+    const env = { ...process.env, CODE: code };
+    delete env[CLE]; delete env.PUSHUP_GARDE_AJOUTEE;
+    if (avant) env[CLE] = avant;
+    return JSON.parse(spawnSync(process.execPath, ['--input-type=module', '-e', code, pathToFileURL(join(SCRIPTS, 'programme.mjs')).href], { env, encoding: 'utf8' }).stdout);
+  };
+  assert.deepEqual(lu(null), ['1', null, []]);
+  assert.deepEqual(lu('1'), ['1', '1', []]);
 });
 
 // ---------- axes sans recette ----------

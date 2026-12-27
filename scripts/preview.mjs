@@ -18,6 +18,7 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
 import { parseArgs, siteRoot, stateDir, readJson, writeJson, print, fail } from './lib.mjs';
+import { envDuSite, lancer } from './programme.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const MIME = {
@@ -63,9 +64,9 @@ function alive(pid) {
 
 /** Ligne de commande d'un processus, ou null si le système ne la donne pas. */
 function ligneDeCommande(pid) {
-  const lire = (cmd, a) => { const r = spawnSync(cmd, a, { encoding: 'utf8', windowsHide: true, timeout: 20000 }); return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null; };
+  const lire = (cmd, a) => { const r = lancer(cmd, a, { encoding: 'utf8', windowsHide: true, timeout: 20000 }); return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null; };
   if (process.platform === 'win32') {
-    return lire('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `(Get-CimInstance Win32_Process -Filter 'ProcessId=${Number(pid)}').CommandLine`]);
+    return lire('powershell', ['-NoProfile', '-NonInteractive', '-Command', `(Get-CimInstance Win32_Process -Filter 'ProcessId=${Number(pid)}').CommandLine`]);
   }
   try { return readFileSync(`/proc/${Number(pid)}/cmdline`, 'utf8').replace(/\0/g, ' ').trim() || null; } catch {}
   return lire('ps', ['-ww', '-o', 'command=', '-p', String(Number(pid))]);
@@ -87,7 +88,7 @@ function identite(info) {
 
 function killTree(pid) {
   if (!alive(pid)) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true });
+  if (process.platform === 'win32') lancer('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true });
   else { try { process.kill(-pid, 'SIGTERM'); } catch { try { process.kill(pid, 'SIGTERM'); } catch {} } }
 }
 
@@ -144,7 +145,7 @@ function serve(root, port) {
 
 // ---------- superviseur ----------
 function supervise(root, commande, port) {
-  const env = { ...process.env, BROWSER: 'none', FORCE_COLOR: '0', NO_COLOR: '1' };
+  const env = { ...envDuSite(), BROWSER: 'none', FORCE_COLOR: '0', NO_COLOR: '1' };
   if (port) env.PORT = String(port);
   const log = createWriteStream(logPath(root), { flags: 'a' });
   const child = spawn(commande, { cwd: root, shell: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, env });

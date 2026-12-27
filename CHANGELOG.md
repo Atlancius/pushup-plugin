@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 (1.1.1)
+
+- FIX: On Windows with Node 20, a `git.exe` placed in the site folder was still run instead of the real one: that Node version ignores the protection added in 1.1.0. Programs are now looked up in the PATH and started by full path (`scripts/programme.mjs`).
+- FIX: The dev server gets the Windows search setting exactly as you had it, so a tool stored in the site folder (`hugo.exe`) still starts.
+- CHORE: Add one regression test (42 in total).
+
 ## 2026-12-27 (1.1.0)
 
 - CHANGE: Remove the 36 recipes derived from third-party catalogues. The plugin ships its 20 original recipes only: 10 for typography, 10 for scroll. The micro-interaction and 3D passes stay complete: Pushup says it has no ready-made recipe for the axis and designs options from the techniques listed in the axis skill.
