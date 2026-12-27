@@ -49,7 +49,7 @@ source: null
 :root {
   --rule-color: color-mix(in srgb, currentColor 22%, transparent);
   --rule-strong: currentColor;
-  --label-color: #5c5853;   /* 7:1 sur #fff — à revérifier sur le fond réel */
+  --label-color: #5c5853;   /* 7:1 sur #fff, à revérifier sur le fond réel */
   --label-tracking: 0.14em;
 }
 

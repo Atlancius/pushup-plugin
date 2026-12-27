@@ -3,14 +3,16 @@
 //
 //   node state.mjs init --branche main [--root <site>]
 //   node state.mjs get [chemin.pointe] [--root <site>]
-//   node state.mjs set <chemin.pointe> <valeur JSON> [--root <site>]
+//   node state.mjs set <chemin.pointe> <valeur JSON ou texte> [--root <site>]
+//   node state.mjs set <chemin.pointe> --fichier <valeur.json> [--root <site>]
 //   node state.mjs validate [--root <site>]
 //
 // Toute écriture est validée ; un état invalide n'est jamais enregistré.
+// PowerShell 5.1 retire les guillemets doubles des arguments : un texte simple est
+// donc accepté sans guillemets, et un objet ou une liste se passe par --fichier.
 import { existsSync, readFileSync, appendFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { parseArgs, siteRoot, statePath, readJson, writeJson, print, fail, STATE_DIR } from './lib.mjs';
+import { join } from 'node:path';
+import { parseArgs, siteRoot, statePath, readJson, writeJson, print, fail, estLance, STATE_DIR } from './lib.mjs';
 
 export const PHASES = ['preparation', 'scan', 'intentions', 'direction', 'passes', 'controle', 'recap', 'termine'];
 export const AXES = ['typo-da', 'scroll-motion', 'micro', '3d-shaders'];
@@ -127,6 +129,20 @@ function ensureGitignore(root) {
   return true;
 }
 
+/** Valeur donnée à `set` : JSON, ou texte simple sans guillemets. */
+function lireValeur(raw, fichier) {
+  if (typeof fichier === 'string') {
+    let texte;
+    try { texte = readFileSync(fichier, 'utf8').replace(/^\uFEFF/, ''); } catch { fail(`--fichier illisible : ${fichier}`); }
+    try { return JSON.parse(texte); } catch { fail(`--fichier : JSON valide attendu dans ${fichier}`); }
+  }
+  try { return JSON.parse(raw); } catch {}
+  if (/^\s*[{["]/.test(raw)) {
+    fail('valeur : JSON valide attendu. PowerShell 5.1 retire les guillemets doubles : écrire la valeur dans un fichier, puis relancer avec --fichier <valeur.json>');
+  }
+  return raw;
+}
+
 function save(root, s) {
   const errs = validate(s);
   if (errs.length) fail('état invalide, rien n\'a été écrit', 1, { details: errs });
@@ -160,9 +176,8 @@ function main() {
   }
 
   if (cmd === 'set') {
-    if (!path || raw === undefined) fail('usage : set <chemin> <valeur JSON>');
-    let value;
-    try { value = JSON.parse(raw); } catch { fail('valeur : JSON valide attendu (texte entre guillemets)'); }
+    if (!path || (raw === undefined && typeof args.fichier !== 'string')) fail('usage : set <chemin> <valeur JSON ou texte>, ou set <chemin> --fichier <valeur.json>');
+    const value = lireValeur(raw, args.fichier);
     setPath(s, path, value);
     save(root, s);
     return print({ ok: true, chemin: path, valeur: value });
@@ -171,4 +186,4 @@ function main() {
   fail('commande inconnue : init | get | set | validate');
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();
+if (estLance(import.meta.url)) main();

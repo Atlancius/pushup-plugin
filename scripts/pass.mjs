@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Cycle de vie Git d'une passe Pushup. Jamais de reset, stash, rebase, clean,
-// push ni suppression de branche : une passe abandonnée est renommée, pas effacée.
+// Cycle de vie Git d'une passe Pushup. Jamais de reset, stash, rebase, clean ni push.
+// Une passe abandonnée est renommée, pas effacée. Seul `cleanup --confirme` supprime
+// des branches, et seulement celles que l'état attribue à une passe de Pushup.
 //
 //   node pass.mjs open    --axe <direction|typo-da|scroll-motion|micro|3d-shaders|correctif>
 //   node pass.mjs boucle                       incrémente le compteur d'ajustements
@@ -15,6 +16,7 @@
 import { existsSync } from 'node:fs';
 import { parseArgs, siteRoot, statePath, readJson, writeJson, git, print, fail } from './lib.mjs';
 import { validate, AXES } from './state.mjs';
+import { ajouterTout } from './commit.mjs';
 
 const PASS_AXES = ['direction', ...AXES, 'correctif'];
 const MAX_BOUCLES = 3;
@@ -121,7 +123,7 @@ switch (cmd) {
     const ahead = Number(must(git(root, ['rev-list', '--count', `${target}..${p.branche}`]), 'comparaison'));
     if (ahead === 0) fail('la passe ne contient aucun commit : rien à fusionner (l\'abandonner plutôt)');
     must(git(root, ['switch', target]), `retour sur ${target}`);
-    const r = git(root, ['merge', '--no-ff', '-m', `pushup: ${p.axe} — ${args.message.trim()}`, p.branche]);
+    const r = git(root, ['merge', '--no-ff', '-m', `pushup: ${p.axe}, ${args.message.trim()}`, p.branche]);
     if (!r.ok) {
       git(root, ['merge', '--abort']);
       git(root, ['switch', p.branche]);
@@ -143,8 +145,8 @@ switch (cmd) {
     if (cur !== p.branche && cur !== target) fail(`se placer sur ${p.branche} ou ${target} d'abord`);
     if (dirty()) {
       if (cur !== p.branche || !args['commit-brouillon']) fail('des fichiers ne sont pas enregistrés : relancer avec --commit-brouillon pour les garder dans la passe abandonnée', 1, { fichiers: dirty().split('\n') });
-      must(git(root, ['add', '-A']), 'ajout du brouillon');
-      must(git(root, ['commit', '-m', `pushup: brouillon de ${p.id} (abandonné)`]), 'commit du brouillon');
+      // `fichiers` vaut 0 quand il ne restait que des fichiers sensibles, écartés.
+      if (ajouterTout(root).fichiers) must(git(root, ['commit', '-m', `pushup: brouillon de ${p.id} (abandonné)`]), 'commit du brouillon');
     }
     if (cur !== target) must(git(root, ['switch', target]), `retour sur ${target}`);
     const archived = `pushup/abandon/${p.id}`;
@@ -190,15 +192,18 @@ switch (cmd) {
     const lines = (out) => out.split(/\r?\n/).filter(Boolean);
     const all = lines(must(git(root, ['branch', '--list', 'pushup/*', '--format=%(refname:short)']), 'branches'));
     const merged = new Set(lines(must(git(root, ['branch', '--merged', target, '--list', 'pushup/*', '--format=%(refname:short)']), 'branches fusionnées')));
-    const plan = all.map((b) => ({ branche: b, fusionnee: merged.has(b) }));
-    if (!args.confirme) { print({ ok: true, apercu: true, branches: plan, consigne: 'montrer la liste, demander confirmation, puis relancer avec --confirme' }); break; }
+    // Une branche pushup/… que l'état ne connaît pas vient d'ailleurs : on la signale, on n'y touche pas.
+    const connues = new Set(s.passes.map((p) => p.branche));
+    const plan = all.filter((b) => connues.has(b)).map((b) => ({ branche: b, fusionnee: merged.has(b) }));
+    const conservees = all.filter((b) => !connues.has(b));
+    if (!args.confirme) { print({ ok: true, apercu: true, branches: plan, conservees, consigne: 'montrer la liste, demander confirmation, puis relancer avec --confirme' }); break; }
     const done = [];
     for (const { branche: b, fusionnee } of plan) {
       // Fusionnée : suppression sûre (-d). Abandonnée : son contenu n'existe que là (-D), d'où la confirmation.
       const r = git(root, ['branch', fusionnee ? '-d' : '-D', b]);
       done.push({ branche: b, supprimee: r.ok, erreur: r.ok ? undefined : r.err });
     }
-    print({ ok: done.every((d) => d.supprimee), branches: done });
+    print({ ok: done.every((d) => d.supprimee), branches: done, conservees });
     break;
   }
 

@@ -1,10 +1,10 @@
 ---
 name: scan
-description: Phase de scan du wizard Pushup — lance la preview locale du site, prend les captures, note le design sur 100 et nomme les trois faiblesses principales. Chargé par le skill pushup, pas en direct.
+description: Phase de scan du wizard Pushup. Lance la preview locale du site, prend les captures, note le design sur 100 et nomme les trois faiblesses principales. Chargé par le skill pushup, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — scan
+# Pushup : scan
 
 Prérequis : l'état Pushup existe et `phase` vaut `scan`. Sinon, retourne au wizard `/pushup`.
 
@@ -30,7 +30,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/capture.mjs" shoot --data "${CLAUDE_PLUGIN_D
 - Pages : `accueil` et au plus quatre pages principales tirées de la détection, **sans « / » initial** (`--pages "accueil,a-propos/,contact/"`). Sous Windows, Git Bash transforme un argument qui commence par « / » en chemin disque.
 - Lis toi-même les captures (outil de lecture d'image) : desktop d'abord, puis mobile.
 - Les erreurs console relevées comptent dans la note de robustesse. Un `debordements` non vide dès le scan est une faiblesse à nommer (le site d'origine déborde déjà en mobile).
-- Code 2 ou échec : passe en mode « à l'œil ».
+- Code 2 ou échec : transmets la `consigne` s'il y en a une, puis passe en mode « à l'œil ».
 
 Mode « à l'œil » (sans captures) : demande à la personne de parcourir le site et de choisir, parmi une liste, ce qui la gêne le plus (aspect daté, trop vide, trop chargé, aucun mouvement, typo banale, couleurs fades, mobile cassé, lenteur). Complète par la lecture du code : styles globaux, polices chargées, animations présentes, dépendances.
 
@@ -50,7 +50,7 @@ Applique `${CLAUDE_PLUGIN_ROOT}/references/grille-notation.md`. À ce stade, auc
 Écris `.pushup/rapport/00-scan.md` :
 
 ```markdown
-# Scan Pushup — <date>
+# Scan Pushup : <date>
 
 - Site : <racine> · famille <famille> · preview <url>
 - Note de départ : <N>/100

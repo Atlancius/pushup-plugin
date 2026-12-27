@@ -1,10 +1,10 @@
 ---
 name: direction
-description: Phase direction artistique du wizard Pushup — trois directions réellement différentes appliquées au vrai site derrière ?variant=a|b|c, choix de la personne, nettoyage, validation et fusion, puis écriture de direction.md. Chargé par le skill pushup, pas en direct.
+description: Phase direction artistique du wizard Pushup. Trois directions réellement différentes appliquées au vrai site derrière ?variant=a|b|c, choix de la personne, nettoyage, validation et fusion, puis écriture de direction.md. Chargé par le skill pushup, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — direction artistique
+# Pushup : direction artistique
 
 Prérequis : `phase` vaut `direction` et les intentions sont enregistrées. Lis-les : `state.mjs get intentions`.
 
@@ -51,7 +51,7 @@ Règles :
 
 Suis `${CLAUDE_PLUGIN_ROOT}/references/variantes.md` à la lettre : script de tête, trois feuilles préfixées, polices auto-hébergées, marqueurs.
 
-Commit : `git add -A` puis `git commit -m "pushup: trois variantes de direction"`.
+Commit : `commit.mjs --message "pushup: trois variantes de direction"`.
 
 ## 4. Montrer
 
@@ -70,7 +70,7 @@ Mélange : crée la variante dans la feuille de la lettre la plus proche, montre
 ## 5. Nettoyer, valider, fusionner
 
 1. Applique le « Nettoyage après le choix » de `variantes.md`. Contrôle : `git grep -n "pushup-variant\|pushup:variantes"` ne renvoie rien.
-2. Commit `pushup: direction <x> retenue`.
+2. Commit : `commit.mjs --message "pushup: direction <x> retenue"`.
 3. Relance la preview **sans paramètre**. Prends les captures `apres` si les captures sont actives. Montre-les, comparées aux captures `avant` du scan.
 4. Relis `${CLAUDE_PLUGIN_ROOT}/references/garde-fous.md`, points 1, 7 et 8 (contenu visible, budget, accessibilité). Un échec se corrige sur la branche avant de demander.
 5. Demande : « Je fusionne cette direction dans <branche cible> ? »
@@ -83,7 +83,7 @@ Mélange : crée la variante dans la feuille de la lettre la plus proche, montre
 Écris `.pushup/direction.md` ; toutes les passes suivantes s'y conforment :
 
 ```markdown
-# Direction retenue — <nom court>
+# Direction retenue : <nom court>
 
 - Adjectifs : …
 - Palette : fond #…, texte #…, accent #…, nuances …

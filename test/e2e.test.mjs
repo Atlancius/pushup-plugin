@@ -13,7 +13,7 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   const S = (...a) => run('state.mjs', [...a, '--root', dir]);
   const P = (...a) => run('pass.mjs', [...a, '--root', dir]);
 
-  // Phase 0 — préparation
+  // Phase 0 : préparation
   const d = run('detect-stack.mjs', ['--root', dir]).json;
   assert.equal(d.git.propre, true);
   assert.equal(S('init', '--branche', d.git.branche).json.ok, true);
@@ -23,7 +23,7 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   S('set', 'outils', '{"captures": false, "pencil": false, "figma": false, "mcp_21st": false}');
   S('set', 'phase', '"scan"');
 
-  // Phase 1 — scan (preview réelle)
+  // Phase 1 : scan (preview réelle)
   const pv = run('preview.mjs', ['start', '--root', dir]).json;
   t.after(() => run('preview.mjs', ['stop', '--root', dir]));
   assert.equal(pv.ok, true);
@@ -33,7 +33,7 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   S('set', 'notes', '{"depart": 41, "actuelle": 41}');
   S('set', 'phase', '"intentions"');
 
-  // Phase 2 — intentions
+  // Phase 2 : intentions
   S('set', 'intentions.ambiance', '["editorial", "minimal"]');
   S('set', 'intentions.axes', '{"typo-da": "affirme", "scroll-motion": "subtil"}');
   S('set', 'intentions.perimetre', '["/"]');
@@ -42,7 +42,7 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   S('set', 'phase', '"direction"');
   assert.equal(S('validate').json.ok, true);
 
-  // Phase 3 — direction : trois variantes derrière ?variant=, puis nettoyage
+  // Phase 3 : direction : trois variantes derrière ?variant=, puis nettoyage
   assert.equal(P('open', '--axe', 'direction').json.ok, true);
   S('set', 'direction', '{"statut": "a-choisir", "choix": null}');
   mkdirSync(join(dir, 'pushup-variantes'));
@@ -62,10 +62,10 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   assert.equal(g1.code, 0, JSON.stringify(g1.json.bloquants));
   assert.equal(P('merge', '--message', 'variante b « Nocturne »').json.ok, true);
   S('set', 'direction', '{"statut": "retenue", "choix": "b"}');
-  write(dir, '.pushup/direction.md', '# Direction retenue — Nocturne\n\n- Palette : fond #0b0d10, texte #e8e6e1\n');
+  write(dir, '.pushup/direction.md', '# Direction retenue : Nocturne\n\n- Palette : fond #0b0d10, texte #e8e6e1\n');
   S('set', 'phase', '"passes"');
 
-  // Phase 4 — passe typo-da avec une recette réelle du catalogue
+  // Phase 4 : passe typo-da avec une recette réelle du catalogue
   const reco = run('catalogue.mjs', ['search', '--axe', 'typo-da', '--famille', 'html', '--ambiance', 'editorial,minimal', '--max-kb', '150']).json;
   assert.ok(reco.resultats.some((r) => r.id === 'echelle-typo-fluide'));
   assert.equal(P('open', '--axe', 'typo-da').json.ok, true);
@@ -75,7 +75,7 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   git(dir, 'switch', '-q', 'pushup/02-typo-da');
   assert.doesNotMatch(run('guard-branch.mjs', [], { input: hookEvent(dir, 'index.html') }).stdout, /deny/);
   append(dir, 'css/direction.css', ':root { --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); --step-4: clamp(2.07rem, 1.6rem + 2.3vw, 3.55rem); }\nh1 { font-size: var(--step-4); line-height: 1.05; }\np { font-size: var(--step-0); max-width: 65ch; }\n');
-  commitAll(dir, 'pushup: typo-da — échelle fluide');
+  commitAll(dir, 'pushup: typo-da, échelle fluide');
   assert.equal(run('check-guardrails.mjs', ['--root', dir]).code, 0);
   assert.equal(P('boucle').json.boucles, 1);
   assert.equal(P('merge', '--message', 'échelle typographique fluide').json.ok, true);
@@ -83,12 +83,12 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   // Passe scroll-motion : première version fautive, bloquée, corrigée, gardée
   assert.equal(P('open', '--axe', 'scroll-motion').json.ok, true);
   append(dir, 'css/direction.css', '.reveal { opacity: 0; transition: all .4s; }\n');
-  commitAll(dir, 'pushup: scroll-motion — apparitions (brouillon)');
+  commitAll(dir, 'pushup: scroll-motion, apparitions (brouillon)');
   const bad = run('check-guardrails.mjs', ['--root', dir]);
   assert.equal(bad.code, 1);
   write(dir, 'css/direction.css', read(dir, 'css/direction.css').replace('.reveal { opacity: 0; transition: all .4s; }\n',
     '@supports (animation-timeline: view()) {\n  @media (prefers-reduced-motion: no-preference) {\n    .reveal { animation: apparition linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }\n  }\n}\n@keyframes apparition { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }\n'));
-  commitAll(dir, 'pushup: scroll-motion — apparitions gardées');
+  commitAll(dir, 'pushup: scroll-motion, apparitions gardées');
   const good = run('check-guardrails.mjs', ['--root', dir]);
   assert.equal(good.code, 0, JSON.stringify(good.json.bloquants));
   assert.equal(P('merge', '--message', 'apparitions au scroll en CSS').json.ok, true);
@@ -102,12 +102,12 @@ test('parcours complet Pushup sur un site HTML pur', async (t) => {
   S('set', 'notes.actuelle', '67');
   S('set', 'phase', '"controle"');
 
-  // Phase 5 — contrôle final sur tout le site
+  // Phase 5 : contrôle final sur tout le site
   const fin = run('check-guardrails.mjs', ['--tout', '--root', dir]);
   assert.equal(fin.code, 0, JSON.stringify(fin.json.bloquants));
   S('set', 'phase', '"recap"');
 
-  // Phase 6 — récap, rapport, nettoyage
+  // Phase 6 : récap, rapport, nettoyage
   write(dir, '.pushup/rapport/passes.md', '| Passe | Recette | Couche |\n|---|---|---|\n| 02-typo-da | echelle-typo-fluide | A |\n| 03-scroll-motion | apparition-au-scroll-css | A |\n');
   const rep = run('report.mjs', ['--root', dir]).json;
   assert.equal(rep.ok, true);

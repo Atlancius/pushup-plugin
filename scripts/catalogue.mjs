@@ -11,10 +11,10 @@
 // --dir ajoute un catalogue personnel (couche B). Ses recettes sont validées à la
 // volée et marquées couche "B" ; elles ne sont jamais copiées dans le plugin.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { join, dirname, relative, sep, resolve } from 'node:path';
+import { join, dirname, basename, relative, sep, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, writeJson, print, fail } from './lib.mjs';
-import { convertBrainos } from './brainos-recipe.mjs';
+import { convertirExterne } from './format-externe.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CATALOGUE = join(PLUGIN_ROOT, 'catalogue');
@@ -95,21 +95,25 @@ function listMd(dir) {
 function load(dir, couche) {
   const recettes = [];
   const erreurs = [];
+  const pris = new Set();
   for (const file of listMd(dir)) {
     const raw = readFileSync(file, 'utf8');
     let parsed = parseRecipe(raw);
     const rel = relative(dir, file).split(sep).join('/');
-    // Couche B : une recette au format BrainOS est convertie à la volée.
+    // Couche B : une recette au format externe est convertie à la volée. Deux fichiers de même
+    // nom dans deux dossiers (« boutons/halo.md », « cartes/halo.md ») prennent le nom du dossier.
     if (couche === 'B' && (parsed.erreur || validateRecipe(parsed.meta, parsed.body, file).length)) {
-      const conv = convertBrainos(raw, file);
+      const nom = basename(file, '.md');
+      const conv = convertirExterne(raw, file, pris.has(nom) ? { id: `${basename(dirname(file))}-${nom}` } : {});
       if (conv) {
         const p2 = parseRecipe(conv.text);
-        if (!p2.erreur) { recettes.push({ ...p2.meta, couche, fichier: file, converti: true }); continue; }
+        if (!p2.erreur) { pris.add(p2.meta.id); recettes.push({ ...p2.meta, couche, fichier: file, converti: true }); continue; }
       }
     }
     if (parsed.erreur) { erreurs.push({ fichier: rel, couche, erreurs: [parsed.erreur] }); continue; }
     const errs = validateRecipe(parsed.meta, parsed.body, file);
     if (errs.length) { erreurs.push({ fichier: rel, couche, erreurs: errs }); continue; }
+    pris.add(parsed.meta.id);
     recettes.push({ ...parsed.meta, couche, fichier: couche === 'A' ? `catalogue/${rel}` : file });
   }
   const ids = new Map();
@@ -178,7 +182,12 @@ function main() {
       .sort((x, y) => y.score - x.score || (x.r.couche === 'B' ? -1 : 0) - (y.r.couche === 'B' ? -1 : 0) || x.r.poids_js_kb - y.r.poids_js_kb)
       .map(({ r, score }) => ({ id: r.id, titre: r.titre, axe: r.axe, niveau: r.niveau, ambiances: r.ambiances, score_ambiance: score, poids_js_kb: r.poids_js_kb, cout_mobile: r.cout_mobile, dependances: r.dependances, couche: r.couche, licence: r.licence, source: r.source, fichier: r.fichier }));
     const limite = Number(args.limite) || 10;
-    return print({ ok: true, total: res.length, resultats: res.slice(0, limite), erreurs_catalogue: erreurs });
+    // Un résultat vide se dit : la passe continue sans recette (references/passe.md, § 2).
+    const message = res.length ? undefined
+      : args.axe && !recettes.some((r) => r.axe === args.axe)
+        ? `aucune recette pour l'axe ${args.axe} dans le catalogue : concevoir les options avec la section « Options sans recette » du skill de l'axe, et le dire à la personne`
+        : 'aucune recette ne correspond à ces filtres : élargir la recherche, ou concevoir les options sans recette';
+    return print({ ok: true, total: res.length, message, resultats: res.slice(0, limite), erreurs_catalogue: erreurs });
   }
 
   if (cmd === 'show') {

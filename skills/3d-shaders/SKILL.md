@@ -1,10 +1,10 @@
 ---
 name: 3d-shaders
-description: Passe 3D et shaders de Pushup — fonds WebGL, shaders animés, perspective CSS 3D, objets et particules — sur sa propre branche, avec garde desktop, fallback statique, budget et validation visuelle. Chargé par le skill pushup, pas en direct.
+description: Passe 3D et shaders de Pushup (fonds WebGL, shaders animés, perspective CSS 3D, objets et particules), sur sa propre branche, avec garde desktop, fallback statique, budget et validation visuelle. Chargé par le skill pushup, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — passe 3D et shaders
+# Pushup : passe 3D et shaders
 
 Suis `${CLAUDE_PLUGIN_ROOT}/references/passe.md` avec l'axe `3d-shaders`.
 
@@ -28,14 +28,28 @@ Le site doit être complet, rapide et lisible **sans** la 3D. La 3D s'ajoute par
 
 ## Choix selon le niveau
 
-- **affirmé** : perspective CSS 3D (tunnel, carrousel incliné, grille inclinée) ou un shader de fond plein écran en WebGL brut, sans bibliothèque (quelques ko).
+- **subtil** : profondeur en CSS seul (plans superposés, inclinaison de quelques degrés), sans WebGL.
+- **affirmé** : perspective CSS 3D ou un shader de fond plein écran en WebGL brut, sans bibliothèque (quelques ko).
 - **spectaculaire** : scène Three.js (particules, objet, verre, lumière), une seule par page, sur le hero ou une section clé.
 
-Budget : un shader WebGL brut coûte environ 4 ko, Three.js environ 160 ko. Annonce le poids et vérifie le budget restant avant de proposer une scène Three.js.
+Budget : un shader WebGL brut coûte environ 4 ko, Three.js environ 160 ko. Une scène Three.js dépasse donc le budget par défaut (150 ko) : annonce-le, et ne la propose que si la personne accepte de le relever.
+
+## Options sans recette
+
+Pushup ne livre aucune recette pour cet axe. Sans catalogue personnel, compose 2 ou 3 options à partir de ces techniques, en t'arrêtant au niveau demandé. Toutes suivent l'architecture ci-dessus.
+
+| Niveau | Technique | Poids | Fallback |
+|---|---|---|---|
+| subtil | Plans superposés : deux ou trois calques du hero décalés de 4 à 12 px selon le pointeur | 1 ko | calques à leur place |
+| subtil | Objet ou capture incliné de 4° au plus (`perspective`, `rotateX`, `rotateY`), redressé au survol et au focus | 0 à 1 ko | image droite |
+| affirmé | Galerie en perspective : éléments étagés en `translateZ`, avancés par des boutons et le clavier | 1 à 2 ko | grille simple |
+| affirmé | Fond en shader : un triangle plein écran, bruit lent à deux ou trois couleurs de la palette, en WebGL brut | environ 4 ko | dégradé CSS aux mêmes couleurs |
+| spectaculaire | Nuage de points Three.js qui dessine une forme liée au métier du site | environ 160 ko | image fixe du rendu |
+| spectaculaire | Objet `.glb` déjà fourni par la personne, éclairé et tourné au scroll | environ 160 ko et le modèle | photo de l'objet |
 
 ## Pièges propres à l'axe
 
 - Écran noir quand le contexte WebGL est perdu : écoute `webglcontextlost` et rebascule sur le fallback.
 - Texte posé sur un shader animé : contraste vérifié sur l'image la plus claire et la plus sombre du cycle, ou voile sous le texte.
 - Ventilateur qui s'emballe sur portable : surveille la charge, baisse le DPR et la complexité.
-- Recettes dérivées (couche B ou importées) : crédite la source dans `.pushup/rapport/passes.md`.
+- Recettes de la couche B : crédite la source dans `.pushup/rapport/passes.md`.

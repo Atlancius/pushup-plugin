@@ -7,15 +7,15 @@
 //   node capture.mjs shoot   --data <dossier> --url <url> --out <dossier>
 //                            [--pages "accueil,contact/"] [--prefixe avant] [--reduit]
 //
-// Code de sortie 2 : Playwright absent (le wizard passe alors en validation à l'œil).
-import { existsSync, mkdirSync } from 'node:fs';
+// Code de sortie 2 : Playwright absent, ou navigateur qui ne démarre pas (le wizard passe alors en validation à l'œil).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, print, fail } from './lib.mjs';
 
-const PLAYWRIGHT_VERSION = '1.63.0';
+const PLAYWRIGHT_VERSION = '1.66.1';
 const VIEWPORTS = [
   { nom: 'desktop', width: 1440, height: 900 },
   { nom: 'tablette', width: 768, height: 1024 },
@@ -27,30 +27,42 @@ const cmd = args._[0];
 if (typeof args.data !== 'string') fail('--data <dossier de données du plugin> requis');
 const prefix = join(resolve(args.data), 'capture');
 
+const pkg = join(prefix, 'node_modules', 'playwright', 'package.json');
+
 async function loadPlaywright() {
-  const pkg = join(prefix, 'node_modules', 'playwright', 'package.json');
   if (!existsSync(pkg)) return null;
   const req = createRequire(pkg);
   const mod = await import(pathToFileURL(req.resolve('playwright')).href);
   return mod.chromium ? mod : mod.default;
 }
 
-// `useShell` seulement pour npm (npm.cmd sous Windows) ; jamais pour un chemin
-// qui peut contenir des espaces, comme process.execPath.
-function run(command, cmdArgs, useShell = false) {
-  const r = spawnSync(command, cmdArgs, { stdio: 'inherit', shell: useShell && process.platform === 'win32', windowsHide: true });
+// stdout de l'enfant va sur stderr : notre stdout ne contient que le JSON du résultat.
+const STDIO = ['ignore', 2, 2];
+
+/**
+ * npm est un fichier .cmd sous Windows, et Node ne le lance que par un shell. Le shell
+ * coupe un argument à chaque espace (« C:\Users\Jean Dupont ») : le dossier passe donc
+ * par `cwd`, et la ligne de commande ne contient que des mots fixes.
+ */
+function npmInstall(dossier, paquet) {
+  // Sans package.json ici, npm remonterait dans les dossiers parents et installerait ailleurs.
+  const manifeste = join(dossier, 'package.json');
+  if (!existsSync(manifeste)) writeFileSync(manifeste, '{ "private": true }\n', 'utf8');
+  const a = ['install', '--no-save', '--no-audit', '--no-fund', paquet];
+  const o = { cwd: dossier, stdio: STDIO, windowsHide: true };
+  const r = process.platform === 'win32' ? spawnSync(`npm ${a.join(' ')}`, { ...o, shell: true }) : spawnSync('npm', a, o);
   return r.status === 0;
 }
 
 if (cmd === 'check') {
   const pw = await loadPlaywright();
   if (!pw) { print({ ok: true, installe: false }); process.exit(2); }
-  print({ ok: true, installe: true, version: PLAYWRIGHT_VERSION });
+  print({ ok: true, installe: true, version: JSON.parse(readFileSync(pkg, 'utf8')).version });
 } else if (cmd === 'install') {
   mkdirSync(prefix, { recursive: true });
-  if (!run('npm', ['install', '--prefix', prefix, '--no-save', '--no-audit', '--no-fund', `playwright@${PLAYWRIGHT_VERSION}`], true)) fail('installation de Playwright échouée');
+  if (!npmInstall(prefix, `playwright@${PLAYWRIGHT_VERSION}`)) fail('installation de Playwright échouée');
   const cli = join(prefix, 'node_modules', 'playwright', 'cli.js');
-  if (!run(process.execPath, [cli, 'install', 'chromium'])) fail('téléchargement de Chromium échoué');
+  if (spawnSync(process.execPath, [cli, 'install', 'chromium'], { stdio: STDIO, windowsHide: true }).status !== 0) fail('téléchargement de Chromium échoué');
   print({ ok: true, installe: true, version: PLAYWRIGHT_VERSION, dossier: prefix });
 } else if (cmd === 'shoot') {
   const pw = await loadPlaywright();
@@ -66,7 +78,13 @@ if (cmd === 'check') {
   const out = resolve(args.out);
   mkdirSync(out, { recursive: true });
   const tag = typeof args.prefixe === 'string' ? `${args.prefixe}-` : '';
-  const browser = await pw.chromium.launch();
+  let browser;
+  try { browser = await pw.chromium.launch(); } catch (e) {
+    // Cas courant sous Linux : des bibliothèques système manquent à Chromium.
+    const consigne = process.platform === 'linux' ? `Si des bibliothèques système manquent, lance dans un terminal : sudo "${process.execPath}" "${join(prefix, 'node_modules', 'playwright', 'cli.js')}" install-deps chromium` : 'Relance `capture.mjs install`.';
+    print({ ok: false, installe: true, erreur: `le navigateur de capture ne démarre pas : ${String(e.message || e).split('\n')[0]}`, consigne });
+    process.exit(2);
+  }
   const fichiers = [];
   const erreurs = [];
   const debordements = [];

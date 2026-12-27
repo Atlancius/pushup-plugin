@@ -8,11 +8,13 @@
 //   node preview.mjs serve  --root <site> --port <n>     (interne : serveur statique)
 //
 // Sans --commande, la stack est détectée. Un site HTML pur est servi par un
-// serveur statique Node intégré, lié à 127.0.0.1 uniquement.
+// serveur statique Node intégré, lié à 127.0.0.1 uniquement. Il ne sert jamais un
+// fichier caché (.env, .git…) ni un fichier hors du site, et n'accepte que l'hôte local.
 import { createServer } from 'node:http';
-import { createReadStream, createWriteStream, existsSync, statSync, openSync, readFileSync, mkdirSync, unlinkSync } from 'node:fs';
-import { join, resolve, extname, normalize, sep } from 'node:path';
+import { createReadStream, createWriteStream, existsSync, statSync, openSync, readFileSync, mkdirSync, unlinkSync, realpathSync } from 'node:fs';
+import { join, resolve, relative, isAbsolute, extname, normalize, sep } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
 import { parseArgs, siteRoot, stateDir, readJson, writeJson, print, fail } from './lib.mjs';
@@ -59,6 +61,30 @@ function alive(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
 
+/** Ligne de commande d'un processus, ou null si le système ne la donne pas. */
+function ligneDeCommande(pid) {
+  const lire = (cmd, a) => { const r = spawnSync(cmd, a, { encoding: 'utf8', windowsHide: true, timeout: 20000 }); return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null; };
+  if (process.platform === 'win32') {
+    return lire('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `(Get-CimInstance Win32_Process -Filter 'ProcessId=${Number(pid)}').CommandLine`]);
+  }
+  try { return readFileSync(`/proc/${Number(pid)}/cmdline`, 'utf8').replace(/\0/g, ' ').trim() || null; } catch {}
+  return lire('ps', ['-ww', '-o', 'command=', '-p', String(Number(pid))]);
+}
+
+/**
+ * Le processus noté dans preview.json est-il encore la preview de Pushup ? Le système
+ * réattribue les numéros : sans ce contrôle, on arrêterait un programme de la personne.
+ * Renvoie 'oui', 'non' (arrêté, ou numéro repris par un autre) ou 'inconnu'.
+ */
+function identite(info) {
+  if (!info?.pid || !alive(info.pid)) return 'non';
+  const ligne = ligneDeCommande(info.pid);
+  if (!ligne) return alive(info.pid) ? 'inconnu' : 'non';
+  // Une preview lancée avant la version 1.1.0 n'a pas de jeton : on reconnaît alors le script.
+  if (info.jeton) return ligne.includes(info.jeton) ? 'oui' : 'non';
+  return /preview\.mjs"?\s+(serve|supervise)\b/.test(ligne) ? 'oui' : 'non';
+}
+
 function killTree(pid) {
   if (!alive(pid)) return;
   if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true });
@@ -66,14 +92,32 @@ function killTree(pid) {
 }
 
 // ---------- serveur statique ----------
+const HOTES = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/** Un nom caché, ou sous Windows un flux NTFS (« .git::$INDEX_ALLOCATION ») ; `.well-known` est public. */
+const segmentInterdit = (s) => (s.startsWith('.') && s !== '.well-known') || (process.platform === 'win32' && s.includes(':'));
+
+/**
+ * Vérifie le chemin réel : il suit les liens symboliques et rétablit la casse et les
+ * noms courts de Windows (« GIT~1 » vaut « .git »).
+ */
+function servable(baseReelle, file) {
+  const rel = relative(baseReelle, realpathSync.native(file));
+  if (isAbsolute(rel) || rel.split(sep)[0] === '..') return false;
+  return !rel.split(sep).some(segmentInterdit);
+}
+
 function serve(root, port) {
   const base = resolve(root);
+  const baseReelle = realpathSync.native(base);
   const server = createServer((req, res) => {
+    // Une page web ouverte ailleurs pourrait viser ce serveur par un nom de domaine à elle.
+    if (!HOTES.has(String(req.headers.host || '').toLowerCase().replace(/:\d+$/, ''))) { res.writeHead(403).end('Interdit'); return; }
     let urlPath;
     try { urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
     let file = normalize(join(base, urlPath));
     if (file !== base && !file.startsWith(base + sep)) { res.writeHead(403).end('Interdit'); return; }
-    if (file.split(sep).includes('.pushup') || file.split(sep).includes('.git')) { res.writeHead(404).end(); return; }
+    if (relative(base, file).split(sep).some(segmentInterdit)) { res.writeHead(404).end(); return; }
     try {
       if (existsSync(file) && statSync(file).isDirectory()) {
         // Sans barre finale, les liens relatifs de la page casseraient : on redirige.
@@ -82,6 +126,7 @@ function serve(root, port) {
       }
       else if (!existsSync(file) && !extname(file) && existsSync(file + '.html')) file += '.html';
       if (!existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Page introuvable'); return; }
+      if (!servable(baseReelle, file)) { res.writeHead(404).end(); return; }
       res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       createReadStream(file).pipe(res);
     } catch { res.writeHead(500).end(); }
@@ -121,8 +166,9 @@ function detect(root) {
 
 async function start(root, args) {
   const prev = readJson(infoPath(root), null);
-  if (prev && (prev.type === 'url' || alive(prev.pid)) && (await responds(prev.url)) && typeof args.url !== 'string') return print({ ok: true, deja_lance: true, ...prev });
-  if (prev) killTree(prev.pid);
+  const id = prev ? identite(prev) : 'non';
+  if (prev && (prev.type === 'url' || id === 'oui') && (await responds(prev.url)) && typeof args.url !== 'string') return print({ ok: true, deja_lance: true, ...prev });
+  if (id === 'oui') killTree(prev.pid);
 
   // Site déjà servi par un autre outil (WordPress local, MAMP, Docker…) : on s'y branche sans rien lancer.
   if (typeof args.url === 'string') {
@@ -151,14 +197,15 @@ async function start(root, args) {
 
   mkdirSync(stateDir(root), { recursive: true });
   const out = openSync(logPath(root), 'w');
+  const jeton = randomBytes(12).toString('hex');
   let child;
   if (type === 'statique') {
     port = await freePort(port || 4173);
-    child = spawn(process.execPath, [SELF, 'serve', '--root', root, '--port', String(port)], { cwd: root, detached: true, stdio: ['ignore', out, out], windowsHide: true });
+    child = spawn(process.execPath, [SELF, 'serve', '--root', root, '--port', String(port), '--jeton', jeton], { cwd: root, detached: true, stdio: ['ignore', out, out], windowsHide: true });
   } else {
     // Un superviseur Node détaché lance la commande et recopie sa sortie dans le
     // journal : sous Windows, un processus détaché perd la sortie héritée.
-    const sup = [SELF, 'supervise', '--root', root, '--commande', commande];
+    const sup = [SELF, 'supervise', '--root', root, '--commande', commande, '--jeton', jeton];
     if (port) sup.push('--port', String(port));
     child = spawn(process.execPath, sup, { cwd: root, detached: true, stdio: ['ignore', out, out], windowsHide: true });
   }
@@ -181,7 +228,7 @@ async function start(root, args) {
       if (m) url = m[0].replace('0.0.0.0', 'localhost');
     }
     if (url && (await responds(url))) {
-      const info = { pid: child.pid, url, type, commande: commande || 'serveur statique Pushup', port: Number(new URL(url).port), demarre: new Date().toISOString(), log: logPath(root) };
+      const info = { pid: child.pid, jeton, url, type, commande: commande || 'serveur statique Pushup', port: Number(new URL(url).port), demarre: new Date().toISOString(), log: logPath(root) };
       writeJson(infoPath(root), info);
       return print({ ok: true, ...info });
     }
@@ -195,15 +242,19 @@ async function start(root, args) {
 async function status(root) {
   const info = readJson(infoPath(root), null);
   if (!info) return print({ ok: true, lance: false });
-  const up = (info.type === 'url' || alive(info.pid)) && (await responds(info.url));
+  const up = (info.type === 'url' || identite(info) !== 'non') && (await responds(info.url));
   return print({ ok: true, lance: up, ...info });
 }
 
 function stop(root) {
   const info = readJson(infoPath(root), null);
   if (!info) return print({ ok: true, arrete: false, raison: 'aucune preview connue' });
-  if (info.pid) killTree(info.pid); // un serveur existant (--url) n'est jamais arrêté par Pushup
+  // Un serveur existant (--url) n'a pas de pid : Pushup ne l'arrête jamais.
+  const id = identite(info);
+  if (id === 'inconnu') fail(`impossible de vérifier que le processus ${info.pid} est bien la preview : il n'a pas été arrêté. L'arrêter à la main si besoin.`, 1, { arrete: false, pid: info.pid });
+  if (id === 'oui') killTree(info.pid);
   try { unlinkSync(infoPath(root)); } catch {}
+  if (info.pid && id === 'non') return print({ ok: true, arrete: false, pid: info.pid, raison: 'la preview était déjà arrêtée' });
   return print({ ok: true, arrete: true, pid: info.pid });
 }
 

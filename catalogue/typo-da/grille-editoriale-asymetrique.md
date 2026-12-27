@@ -80,7 +80,7 @@ source: null
 ```html
 <section class="ed-grid">
   <h2 class="ed-title">Le métier, à la main</h2>
-  <p class="ed-caption">Fondé en 2009 — Lyon</p>
+  <p class="ed-caption">Fondé en 2009, Lyon</p>
   <div class="ed-body"><p>Texte de la section…</p></div>
   <figure class="ed-media"><img src="atelier.jpg" alt="L'atelier au matin"></figure>
 </section>
@@ -98,7 +98,7 @@ source: null
 - `minmax(0, 1fr)` et `min-inline-size: 0` sont indispensables : sans eux une URL longue ou une image fait déborder toute la grille.
 - Les marges négatives de `.ed-media` ne doivent pas dépasser la marge de page, sinon scroll horizontal.
 - Une légende trop longue dans 2 colonnes devient une colonne de 3 mots par ligne : limiter à 2 ou 3 lignes.
-- Vérifier la tablette (768–1099 px), souvent oubliée entre mobile et desktop.
+- Vérifier la tablette (768 à 1099 px), souvent oubliée entre mobile et desktop.
 
 ## Vérification
 - Captures à 390, 820 et 1440 px : une colonne, puis grille 8, puis 12 colonnes décalées.

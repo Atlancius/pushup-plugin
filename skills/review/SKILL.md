@@ -1,10 +1,10 @@
 ---
 name: review
-description: Contrôle de Pushup — garde-fous bloquants (script et relecture), captures desktop, mobile et mouvement réduit, nouvelle note sur 100. Chargé par le skill pushup après chaque passe ou en contrôle final, pas en direct.
+description: Contrôle de Pushup. Garde-fous bloquants (script et relecture), captures desktop, mobile et mouvement réduit, nouvelle note sur 100. Chargé par le skill pushup après chaque passe ou en contrôle final, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — contrôle
+# Pushup : contrôle
 
 Deux usages :
 
@@ -19,6 +19,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/check-guardrails.mjs" --tout     # contrôle
 ```
 
 - Code 1 : chaque `bloquant` donne la règle, le fichier, la ligne et un conseil. Corrige, commite, relance jusqu'à 0 bloquant. En contrôle final, ouvre d'abord une passe `correctif` (`pass.mjs open --axe correctif`) : on ne corrige jamais directement sur la branche cible.
+- `code_tiers_ignore` : fichiers de bibliothèque non contrôlés. Si l'un d'eux est du code du site, relis-le à la main.
 - `avertissements` : lis chaque cas. Corrige-le, ou note pourquoi il est acceptable dans `.pushup/rapport/passes.md`.
 
 ## 2. Ce que le script ne voit pas

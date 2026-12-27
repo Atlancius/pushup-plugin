@@ -1,12 +1,14 @@
 ---
 name: status
-description: Affiche en lecture seule où en est Pushup dans ce site — phase, note, passes, branches, preview — et la prochaine action.
+description: Affiche en lecture seule où en est Pushup dans ce site (phase, note, passes, branches, preview) et la prochaine action.
 disable-model-invocation: true
 ---
 
-# Pushup — statut
+# Pushup : statut
 
 Lecture seule : ne modifie aucun fichier, ne change pas de branche, ne lance ni n'arrête rien.
+
+Si `${CLAUDE_PLUGIN_ROOT}` apparaît tel quel (Codex), c'est le dossier du plugin, deux niveaux au-dessus du dossier de ce fichier.
 
 Sans outil Bash dans la session : lis `.pushup/state.json` avec l'outil de lecture. Fichier absent : « Pushup n'a pas encore été lancé ici. Tape /pushup pour commencer. » Sinon, résume la phase, les notes et les passes à partir du fichier, et précise que l'état de la preview et des branches n'a pas pu être vérifié.
 

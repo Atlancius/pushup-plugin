@@ -1,10 +1,10 @@
 ---
 name: typo-da
-description: Passe typographie et direction artistique de Pushup — échelle, paires de polices, grille, texture, détails éditoriaux, typo expressive — sur sa propre branche, avec validation visuelle. Chargé par le skill pushup, pas en direct.
+description: Passe typographie et direction artistique de Pushup (échelle, paires de polices, grille, texture, détails éditoriaux, typo expressive), sur sa propre branche, avec validation visuelle. Chargé par le skill pushup, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — passe typographie et direction artistique
+# Pushup : passe typographie et direction artistique
 
 Suis `${CLAUDE_PLUGIN_ROOT}/references/passe.md` avec l'axe `typo-da`. Ce qui suit précise l'axe.
 

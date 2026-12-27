@@ -35,7 +35,7 @@ source: null
 
 ```css
 :root {
-  /* Échelle fluide — min 360px (16px, ×1.2) → max 1280px (18px, ×1.333) */
+  /* Échelle fluide : min 360px (16px, ×1.2) → max 1280px (18px, ×1.333) */
   --step--1: clamp(0.833rem, 0.829rem + 0.02vw, 0.844rem);
   --step-0:  clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
   --step-1:  clamp(1.2rem, 1.083rem + 0.521vw, 1.5rem);

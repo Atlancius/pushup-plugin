@@ -1,7 +1,7 @@
 {
   "name": "pushup",
   "displayName": "Pushup",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Pousse le design d'un site existant vers une expérience immersive, passe par passe, sur branche, avec validation visuelle.",
   "author": { "name": "Jeff Martini" },
   "repository": "https://github.com/Atlancius/pushup-plugin",

@@ -5,7 +5,8 @@
 //
 // Sans --base : la base de la passe ouverte (state.json), sinon la branche cible.
 // --tout : analyse tous les fichiers suivis, pas seulement le diff.
-// Sortie JSON { ok, bloquants[], avertissements[] } ; code 1 s'il y a un bloquant.
+// Sortie JSON { ok, fichiers_analyses, code_tiers_ignore[], bloquants[], avertissements[] } ;
+// code 1 s'il y a un bloquant.
 //
 // Ces contrôles attrapent les erreurs les plus fréquentes. Ils ne remplacent pas
 // la relecture et les captures (références/garde-fous.md).
@@ -35,35 +36,57 @@ if (!git(root, ['rev-parse', '--is-inside-work-tree']).ok) fail('pas un dépôt 
 
 // Code tiers copié dans le site (bibliothèques minifiées, dossiers vendor) : hors périmètre,
 // il produirait des faux positifs et ce n'est pas du code écrit par la passe.
-const VENDOR = /(^|\/)(node_modules|vendor|vendors|lib|libs|third[-_]party)\/|\.min\.(js|mjs|css)$|\.bundle\.js$/i;
-const relevant = (f) => [...STYLE, ...SCRIPT, ...MARKUP].includes(extname(f).toLowerCase()) && !f.startsWith('.pushup/') && !VENDOR.test(f);
+const VENDOR = /(^|\/)(node_modules|vendor|vendors|third[-_]party)\/|\.min\.(js|mjs|css)$|\.bundle\.js$/i;
+// `lib/` contient souvent le code du site lui-même (src/lib de SvelteKit, lib/ de Next.js) :
+// un fichier n'y est tiers que s'il porte une bannière de bibliothèque ou s'il est minifié.
+const LIB = /(^|\/)libs?\//i;
+const BANNIERE = /^\s*\/\*(!|(?:(?!\*\/)[\s\S])*?(@license|@preserve|\blicensed under\b))/i;
+const libTierce = (f, texte) => LIB.test(f) && (BANNIERE.test(texte.slice(0, 2000)) || texte.length / texte.split('\n').length > 400);
+const relevant = (f) => [...STYLE, ...SCRIPT, ...MARKUP].includes(extname(f).toLowerCase()) && !f.startsWith('.pushup/');
+// Noms séparés par NUL (-z) : aucun caractère n'est échappé. `--relative` : dans un site placé
+// dans un sous-dossier du dépôt, les noms partent du site, comme ceux de ls-files.
+const liste = (a) => {
+  const r = git(root, a);
+  if (!r.ok) fail(`git ${a[0]} impossible${base ? ` depuis ${base}` : ''} : ${r.err}`);
+  return r.brut.split('\0').filter(Boolean);
+};
 let files;
 const added = new Map(); // fichier -> Set(numéros de lignes ajoutées)
 if (args.tout || !base) {
-  files = git(root, ['ls-files']).out.split('\n').filter(relevant);
+  files = liste(['ls-files', '-z']).filter(relevant);
   for (const f of files) added.set(f, null); // null = toutes les lignes
 } else {
-  const r = git(root, ['diff', '--name-only', '--diff-filter=AM', `${base}`, '--']);
-  if (!r.ok) fail(`diff impossible depuis ${base} : ${r.err}`);
-  const untracked = git(root, ['ls-files', '--others', '--exclude-standard']).out.split('\n').filter(Boolean);
-  files = [...new Set([...r.out.split('\n'), ...untracked])].filter(Boolean).filter(relevant);
+  // --no-renames : un fichier déplacé puis modifié compte comme ajouté, sinon il échapperait au contrôle.
+  const DIFF = ['diff', '--relative', '--no-renames', '--no-ext-diff', '--no-color'];
+  const changes = liste([...DIFF, '--name-only', '-z', '--diff-filter=AM', base, '--']);
+  const untracked = new Set(liste(['ls-files', '-z', '--others', '--exclude-standard']));
+  files = [...new Set([...changes, ...untracked])].filter(relevant);
   for (const f of files) {
-    if (untracked.includes(f)) { added.set(f, null); continue; }
-    const d = git(root, ['diff', '-U0', base, '--', f]).out;
+    if (untracked.has(f)) { added.set(f, null); continue; }
+    // :(literal) : « [slug] » dans un nom de fichier Next.js n'est pas un motif.
+    const d = git(root, [...DIFF, '-U0', base, '--', `:(literal)${f}`]);
+    if (!d.ok) fail(`diff impossible pour ${f} : ${d.err}`);
     const set = new Set();
     let n = 0;
-    for (const line of d.split('\n')) {
+    for (const line of d.brut.split('\n')) {
       const h = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/);
-      if (h) { n = Number(h[1]); continue; }
-      if (line.startsWith('+') && !line.startsWith('+++')) set.add(n++);
-      else if (!line.startsWith('-')) n++;
+      if (h) n = Number(h[1]);
+      else if (n && line.startsWith('+')) set.add(n++); // avant le premier @@, « +++ b/… » est un en-tête
     }
     added.set(f, set);
   }
 }
 
 const isAdded = (f, ln) => { const s = added.get(f); return s === null || s?.has(ln); };
-const texts = new Map(files.filter((f) => existsSync(join(root, f))).map((f) => [f, readFileSync(join(root, f), 'utf8')]));
+const texts = new Map();
+const tiers = [];
+for (const f of files) {
+  if (VENDOR.test(f)) { tiers.push(f); continue; }
+  if (!existsSync(join(root, f))) continue;
+  const texte = readFileSync(join(root, f), 'utf8');
+  if (libTierce(f, texte)) tiers.push(f);
+  else texts.set(f, texte);
+}
 const allText = [...texts.values()].join('\n');
 
 // ---------- analyse CSS par imbrication ----------
@@ -173,6 +196,6 @@ if (!openPass || openPass.axe !== 'direction') {
   if (g.ok && g.out) for (const l of g.out.split('\n').slice(0, 10)) add(bloquants, 'restes-variantes', l.split(':')[0], Number(l.split(':')[1]) || null, l.split(':').slice(2).join(':'), 'terminer le nettoyage décrit dans references/variantes.md');
 }
 
-const result = { ok: bloquants.length === 0, base: base || '(tout)', fichiers_analyses: files.length, bloquants, avertissements };
+const result = { ok: bloquants.length === 0, base: base || '(tout)', fichiers_analyses: texts.size, code_tiers_ignore: tiers.slice(0, 50), bloquants, avertissements };
 print(result);
 process.exit(bloquants.length ? 1 : 0);

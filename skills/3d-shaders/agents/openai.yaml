@@ -1,0 +1,6 @@
+# Réglages pour Codex. Claude Code ne lit pas ce fichier.
+interface:
+  display_name: "Pushup : 3D"
+  short_description: "Étape interne du parcours Pushup"
+policy:
+  allow_implicit_invocation: false

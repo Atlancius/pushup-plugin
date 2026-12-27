@@ -1,7 +1,12 @@
 // Fonctions partagées des scripts Pushup. Node >= 20, aucune dépendance.
-import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, realpathSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+// Windows cherche un programme d'abord dans le dossier de travail : un `git.exe` ou un `npm.cmd` posé dans le
+// site serait lancé à la place du vrai. Cette variable l'interdit, pour ce processus et ceux qu'il lance.
+if (process.platform === 'win32') process.env.NoDefaultCurrentDirectoryInExePath = '1';
 
 export const STATE_DIR = '.pushup';
 export const STATE_FILE = 'state.json';
@@ -41,9 +46,21 @@ export function writeJson(path, data) {
   renameSync(tmp, path);
 }
 
+/** Vrai si le module est le script lancé, même à travers un lien symbolique ou une jonction. */
+export function estLance(metaUrl) {
+  if (!process.argv[1]) return false;
+  try { return realpathSync.native(fileURLToPath(metaUrl)) === realpathSync.native(process.argv[1]); }
+  catch { return false; }
+}
+
+/**
+ * Lance git. `core.quotepath=false` : les noms accentués sortent tels quels, pas en
+ * « "caf\303\251.css" ». Le tampon par défaut de Node (1 Mo) tronquerait la liste
+ * des fichiers d'un gros dépôt.
+ */
 export function git(root, args) {
-  const r = spawnSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true });
-  return { ok: r.status === 0, out: (r.stdout || '').trim(), err: (r.stderr || '').trim() };
+  const r = spawnSync('git', ['-c', 'core.quotepath=false', ...args], { cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer: 256 * 1024 * 1024 });
+  return { ok: r.status === 0, out: (r.stdout || '').trim(), brut: r.stdout || '', err: (r.stderr || r.error?.message || '').trim() };
 }
 
 export function print(obj) {

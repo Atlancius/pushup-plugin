@@ -1,4 +1,4 @@
-# Variantes `?variant=` — mise en œuvre
+# Variantes `?variant=` : mise en œuvre
 
 But : montrer trois directions artistiques sur le **vrai** site, en changeant seulement un paramètre d'URL, puis garder la direction choisie sans laisser de trace du mécanisme.
 
@@ -63,7 +63,7 @@ Adapter les chemins des feuilles au dossier public de la stack (tableau ci-desso
 
 ```css
 /* pushup:variantes:debut */
-/* Variante A — « Nom court » : adjectifs */
+/* Variante A « Nom court » : adjectifs */
 @font-face { font-family: "…"; src: url("/pushup-variantes/fonts/….woff2") format("woff2"); font-display: swap; }
 :root[data-pushup-variant="a"] {
   --pushup-bg: #…; --pushup-fg: #…; --pushup-accent: #…;
@@ -96,4 +96,4 @@ Sur la branche de passe, avant la validation finale :
 3. Supprimer avec `git rm` les deux autres feuilles et les polices qu'elles seules utilisaient.
 4. Supprimer chaque bloc entre marqueurs `pushup:variantes:debut` et `pushup:variantes:fin` (script et liens), et ajouter à la place un lien normal vers `pushup-direction.css` (ou un import dans la feuille globale).
 5. Vérifier qu'il ne reste aucune occurrence : `git grep -n "pushup-variant\|pushup:variantes"` ne doit rien renvoyer.
-6. Commit `pushup: direction <x> retenue`, puis nouvelle preview **sans paramètre** : le site doit montrer la direction retenue.
+6. Commit `pushup: direction <x> retenue` avec `commit.mjs`, puis nouvelle preview **sans paramètre** : le site doit montrer la direction retenue.

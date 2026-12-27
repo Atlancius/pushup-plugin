@@ -1,0 +1,7 @@
+# Réglages pour Codex. Claude Code ne lit pas ce fichier.
+interface:
+  display_name: "Pushup : annuler"
+  short_description: "Annule la dernière passe acceptée"
+  default_prompt: "Annule la dernière passe Pushup avec $pushup:undo."
+policy:
+  allow_implicit_invocation: false

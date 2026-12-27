@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-27 (1.1.0)
+
+- CHANGE: Remove the 36 recipes derived from third-party catalogues. The plugin ships its 20 original recipes only: 10 for typography, 10 for scroll. The micro-interaction and 3D passes stay complete: Pushup says it has no ready-made recipe for the axis and designs options from the techniques listed in the axis skill.
+- CHANGE: Rename the personal catalogue converter to `format-externe.mjs`. Reading your own catalogue still works, for every axis. Converted recipes keep their file name as id, prefixed by their folder when two files share a name.
+- FEATURE: Add `commit.mjs`. Every Pushup commit now keeps `.env` files, keys, credentials and `node_modules` out of Git, and stops when Git already tracks a sensitive file that changed.
+- FEATURE: Support Codex: invocation policies, path equivalences in the wizard, and a branch guard that reads `apply_patch` and runs in PowerShell. Limits are listed in the README.
+- FIX: `check-guardrails.mjs` reads the site when it lives in a subfolder of the repository. It answered `ok` without reading the files.
+- FIX: `check-guardrails.mjs` checks `lib/` folders (SvelteKit `src/lib`, Next.js `lib`). Only files with a library banner or minified code are skipped, and they are listed in `code_tiers_ignore`.
+- FIX: `check-guardrails.mjs` handles accented file names, renamed files, and a last line without a newline.
+- FIX: `capture.mjs install` works when the data folder path contains a space, for example a Windows account named « Jean Dupont ».
+- FIX: `capture.mjs shoot` explains what to do when the browser cannot start (missing Linux libraries) instead of crashing; the wizard goes on without screenshots.
+- FIX: `npm test` works on Node 20.
+- CHORE: Update Playwright from 1.63.0 to 1.66.1.
+- FIX: `preview.mjs` checks that a process is really the Pushup preview before stopping it.
+- FIX: On Windows, a `git.exe` or `npm.cmd` placed in the site folder is never run instead of the real one.
+- FIX: The static preview never serves hidden files or files outside the site, and refuses foreign `Host` headers.
+- FIX: `state.mjs` and the converter answer when the plugin is reached through a symbolic link or a junction.
+- FIX: `state.mjs set` accepts plain text without quotes, and `--fichier` for objects and lists, because PowerShell 5.1 strips double quotes.
+- FIX: `pass.mjs cleanup` only lists and deletes branches created by Pushup passes; other `pushup/…` branches are reported and kept.
+- CHORE: Add 18 regression tests (40 in total) and a CI on Windows, macOS and Linux with a secret scan.
+
 ## 2026-10-22 (1.0.5)
 
 - FEATURE: Check Node 20+ and Git at the start of the wizard, with install guidance for Windows, macOS and Linux.
@@ -39,8 +60,8 @@
 ## 2026-10-22 (1.0.0)
 
 - FEATURE: Add micro-interaction and 3D/shader passes, completing the four axes.
-- FEATURE: Add 36 recipes from Jeff Martini's catalogue (Scrolltide and 21st.dev derived, source and licence kept per recipe); catalogue now 56 recipes.
-- FEATURE: Add `brainos-recipe.mjs` converter; personal catalogue reads BrainOS recipes on the fly (layer B).
+- FEATURE: Add 36 recipes derived from third-party catalogues (removed in 1.1.0); catalogue now 56 recipes.
+- FEATURE: Add a converter so that the personal catalogue can read a second recipe format on the fly (layer B).
 - FEATURE: Add final control (guardrails on the whole site, independent `design-critic` agent, correction pass) and recap phases.
 - FEATURE: Add offline HTML report (`report.mjs`) and `pass.mjs cleanup`.
 - FEATURE: Add optional 21st.dev MCP search in passes.
@@ -64,7 +85,7 @@
 
 ## 2026-10-22 (0.1.0)
 
-- FEATURE: Add v0.1.0 — `/pushup` wizard with preparation and scan phases, resumable from state.
+- FEATURE: Add v0.1.0: `/pushup` wizard with preparation and scan phases, resumable from state.
 - FEATURE: Add read-only `/pushup:status`.
 - FEATURE: Add dependency-free Node scripts: validated state, stack detection, local preview, optional Playwright captures.
 - FEATURE: Add PreToolUse guard blocking writes to the target branch while a pass is open.

@@ -28,7 +28,7 @@ source: null
 
 ## Mise en œuvre
 ### Vanilla (HTML, Astro, Vue, Svelte)
-1. `npm i @fontsource-variable/roboto-flex` (OFL, axes graisse 100–1000 et chasse 25–151 %). Importer `@fontsource-variable/roboto-flex/standard.css` dans le layout (le fichier `index.css` ne contient que la graisse).
+1. `npm i @fontsource-variable/roboto-flex` (OFL, axes graisse 100 à 1000 et chasse 25 à 151 %). Importer `@fontsource-variable/roboto-flex/standard.css` dans le layout (le fichier `index.css` ne contient que la graisse).
 2. HTML : le titre reste du texte normal.
    `<h1 class="vf" data-vf>Studio Nord</h1>`
 3. CSS (feuille globale) :

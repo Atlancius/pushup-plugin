@@ -1,10 +1,10 @@
 // Tests des scripts Pushup, un par un. Lancement : npm test (ou node --test test/).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { site, run, git, write, append, read, commitAll, hookEvent, FIXTURES, tempDir, get } from './helpers.mjs';
+import { site, run, git, write, append, read, commitAll, hookEvent, FIXTURES, ROOT, tempDir, get } from './helpers.mjs';
 
 // ---------- detect-stack ----------
 test('detect-stack reconnaît HTML pur, Next.js et Astro', () => {
@@ -160,10 +160,18 @@ test('check-guardrails : restes du mécanisme de variantes', () => {
 });
 
 // ---------- catalogue ----------
-test('catalogue : toutes les recettes livrées sont valides et couvrent les 4 axes', () => {
+test('catalogue : les recettes livrées sont valides, originales et couvrent la typographie et le scroll', () => {
   const r = run('catalogue.mjs', ['check']);
   assert.equal(r.code, 0, JSON.stringify(r.json?.erreurs));
-  for (const axe of ['typo-da', 'scroll-motion', 'micro', '3d-shaders']) assert.ok(r.json.par_axe[axe] >= 10, `${axe} : au moins 10 recettes`);
+  assert.deepEqual(r.json.par_axe, { 'typo-da': 10, 'scroll-motion': 10, micro: 0, '3d-shaders': 0 });
+  const index = JSON.parse(readFileSync(join(ROOT, 'catalogue', 'index.json'), 'utf8'));
+  assert.equal(index.total, r.json.total, 'index à jour');
+  for (const x of index.recettes) assert.deepEqual([x.licence, x.source], ['Pushup', null], `${x.id} : recette originale`);
+  // Chaque axe livré propose au moins deux options à chaque niveau maximal, pour chaque famille de site.
+  for (const axe of ['typo-da', 'scroll-motion']) for (const niveau of ['subtil', 'affirme', 'spectaculaire']) for (const famille of ['html', 'react', 'vue', 'svelte', 'astro']) {
+    const n = run('catalogue.mjs', ['search', '--axe', axe, '--niveau-max', niveau, '--famille', famille]).json.total;
+    assert.ok(n >= 2, `${axe}, ${niveau}, ${famille} : ${n} recette(s)`);
+  }
 });
 
 test('catalogue : recherche filtrée et classée par ambiance', () => {
@@ -173,11 +181,11 @@ test('catalogue : recherche filtrée et classée par ambiance', () => {
   assert.ok(r.resultats[0].score_ambiance >= r.resultats.at(-1).score_ambiance);
 });
 
-test('catalogue : un catalogue personnel au format BrainOS est converti à la volée (couche B)', () => {
+test('catalogue : un catalogue personnel au format externe est converti à la volée (couche B)', () => {
   const dir = tempDir('pushup-cat-');
   mkdirSync(join(dir, 'perso'));
   writeFileSync(join(dir, 'perso', 'halo-bouton.md'), `---
-title: "Recette maison — bouton à halo"
+title: "Recette maison : bouton à halo"
 tldr: "Bouton dont un halo suit le pointeur."
 type: recipe
 tags: [recipe, button, micro-interaction]
@@ -310,7 +318,7 @@ test('recettes originales : chaque bloc JS est du JavaScript valide, chaque bloc
   for (const axe of readdirSync(cat)) {
     const d = join(cat, axe);
     if (!statSync(d).isDirectory()) continue;
-    for (const f of readdirSync(d).filter((x) => x.endsWith('.md') && !/^(st|21st)-/.test(x))) {
+    for (const f of readdirSync(d).filter((x) => x.endsWith('.md'))) {
       const t = readFileSync(join(d, f), 'utf8');
       let m, i = 0;
       const re = /```(\w+)\n([\s\S]*?)```/g;

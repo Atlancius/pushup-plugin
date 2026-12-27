@@ -4,9 +4,9 @@ description: Annule la dernière passe Pushup fusionnée par un revert Git, apr�
 disable-model-invocation: true
 ---
 
-# Pushup — annuler la dernière passe
+# Pushup : annuler la dernière passe
 
-Script : `node "${CLAUDE_PLUGIN_ROOT}/scripts/pass.mjs" …`, depuis la racine du site.
+Script : `node "${CLAUDE_PLUGIN_ROOT}/scripts/pass.mjs" …`, depuis la racine du site. Si `${CLAUDE_PLUGIN_ROOT}` apparaît tel quel (Codex), c'est le dossier du plugin, deux niveaux au-dessus du dossier de ce fichier.
 
 Sans outil Bash dans la session : aucune annulation n'est possible. Lis `.pushup/state.json` : absent, réponds « Pushup n'a pas encore été lancé ici, rien à annuler » ; présent, indique la dernière passe fusionnée et explique que l'annulation demande une session où les commandes sont autorisées. Ne modifie rien.
 

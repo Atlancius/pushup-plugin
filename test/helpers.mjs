@@ -51,8 +51,8 @@ export function site(fixture = 'html-pur', { repo = true } = {}) {
 }
 
 /** Lance un script Pushup ; renvoie { code, json, stdout, stderr }. */
-export function run(script, args = [], { cwd, input } = {}) {
-  const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd, encoding: 'utf8', input, env: GIT_ENV, windowsHide: true });
+export function run(script, args = [], { cwd, input, env, scripts = SCRIPTS } = {}) {
+  const r = spawnSync(process.execPath, [join(scripts, script), ...args], { cwd, encoding: 'utf8', input, env: { ...GIT_ENV, ...env }, windowsHide: true });
   let json = null;
   try { json = JSON.parse(r.stdout); } catch {}
   return { code: r.status, json, stdout: r.stdout, stderr: r.stderr };

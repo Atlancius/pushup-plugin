@@ -31,6 +31,7 @@ Lis `.pushup/direction.md` et `state.mjs get intentions` : niveau de l'axe, ambi
    - Contrainte « public sensible au mouvement » ou « mobile d'abord » : `--mobile faible`.
    - `--niveau-max` écarte les recettes au-dessus du niveau demandé pour l'axe.
    - Si `outils.mcp_21st` vaut true et que les outils du MCP 21st.dev sont disponibles dans la session, tu peux aussi y chercher un composant. Il passe par les mêmes garde-fous, et sa page d'origine, son auteur et sa licence sont notés dans le journal des passes (exigence des CGU de 21st.dev).
+   - **Aucun résultat** : la passe continue. Si `message` dit que l'axe n'a aucune recette, dis-le simplement (« Pushup n'a pas de recette toute prête pour cet axe : je te propose des options conçues pour ton site »), puis compose tes 2 ou 3 options avec la section « Options sans recette » du skill de l'axe et passe au point 4. Si seuls les filtres sont trop stricts, relance une fois sans `--ambiance` ni `--mobile`, puis fais de même.
 2. Lis en entier les recettes candidates (chemin `fichier`, relatif à `<plugin>` pour la couche A).
 3. Retiens **2 ou 3 options** qui répondent aux faiblesses du scan, collent à `direction.md` et ne se marchent pas dessus. Une option peut combiner deux recettes compatibles.
 4. Présente chaque option en une question à choix fermé, recommandée en premier :
@@ -45,7 +46,7 @@ Lis `.pushup/direction.md` et `state.mjs get intentions` : niveau de l'axe, ambi
 - Implémente l'option retenue en suivant la section « Mise en œuvre » de chaque recette, adaptée à la famille du site : sous-section Vanilla ou React quand elle existe ; pour une recette importée d'une stack React, reproduis la mécanique en JS natif ou en CSS dans un site sans React, sans ajouter React.
 - Respecte `direction.md` : palette, polices, interdits.
 - Dépendance npm à ajouter : annonce-la avant de l'installer, avec la version exacte, et installe-la avec le gestionnaire du projet.
-- Commits atomiques, préfixés `pushup: <axe> —`.
+- Commits atomiques, avec `node "<plugin>/scripts/commit.mjs" --message "pushup: <axe>, <ce qui change>"`. Jamais `git add -A` : `commit.mjs` écarte `.env`, clés et `node_modules`.
 
 ## 4. Vérifier
 
@@ -63,4 +64,4 @@ Demande, après que la personne a regardé :
 
 ## 6. Mémoriser
 
-Ajoute une ligne à `.pushup/rapport/passes.md` : passe, option, recettes utilisées (id, couche, licence, source), poids ajouté, dépendances, décision.
+Ajoute une ligne à `.pushup/rapport/passes.md` : passe, option, recettes utilisées (id, couche, licence, source, ou « sans recette »), poids ajouté, dépendances, décision.

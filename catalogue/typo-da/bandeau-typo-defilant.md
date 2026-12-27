@@ -17,7 +17,7 @@ source: null
 # Bandeau typographique défilant
 
 ## Résultat visé
-- Une bande de texte géant (« Design — Atelier — Sur mesure — ») défile en continu sur toute la largeur, sans à-coup ni trou à la boucle.
+- Une bande de texte géant (« Design · Atelier · Sur mesure · ») défile en continu sur toute la largeur, sans à-coup ni trou à la boucle.
 - Le défilement s'arrête quand la souris survole le bandeau.
 - Un petit bouton « Pause » permet d'arrêter le mouvement au clavier et au doigt.
 - En mouvement réduit, le texte est affiché une fois, immobile.
@@ -34,8 +34,8 @@ source: null
 ```html
 <section class="marquee" data-marquee aria-label="Nos savoir-faire">
   <div class="marquee__track">
-    <p class="marquee__group">Design <span aria-hidden="true">—</span> Atelier <span aria-hidden="true">—</span> Sur mesure <span aria-hidden="true">—</span></p>
-    <p class="marquee__group" aria-hidden="true" inert>Design — Atelier — Sur mesure —</p>
+    <p class="marquee__group">Design <span aria-hidden="true">·</span> Atelier <span aria-hidden="true">·</span> Sur mesure <span aria-hidden="true">·</span></p>
+    <p class="marquee__group" aria-hidden="true" inert>Design · Atelier · Sur mesure ·</p>
   </div>
   <button class="marquee__toggle" type="button" aria-pressed="false" hidden>Pause</button>
 </section>
@@ -101,7 +101,7 @@ document.querySelectorAll('[data-marquee]').forEach((m) => {
 });
 ```
 
-4. Ajuster `--marquee-duration` : environ 25–40 s pour un texte de 3 à 5 mots ; plus le texte est long, plus la durée augmente pour garder une vitesse lisible.
+4. Ajuster `--marquee-duration` : environ 25 à 40 s pour un texte de 3 à 5 mots ; plus le texte est long, plus la durée augmente pour garder une vitesse lisible.
 5. Si une copie est plus courte que l'écran (texte très court), répéter les mots dans chaque groupe jusqu'à dépasser la largeur d'un grand écran.
 
 ### React

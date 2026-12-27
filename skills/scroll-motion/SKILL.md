@@ -1,10 +1,10 @@
 ---
 name: scroll-motion
-description: Passe mouvement et narration au scroll de Pushup — apparitions, parallaxe, textes révélés, sections épinglées, défilement horizontal, transitions de page, scroll fluide — sur sa propre branche, avec garde-fous et validation visuelle. Chargé par le skill pushup, pas en direct.
+description: Passe mouvement et narration au scroll de Pushup (apparitions, parallaxe, textes révélés, sections épinglées, défilement horizontal, transitions de page, scroll fluide), sur sa propre branche, avec garde-fous et validation visuelle. Chargé par le skill pushup, pas en direct.
 user-invocable: false
 ---
 
-# Pushup — passe scroll et mouvement
+# Pushup : passe scroll et mouvement
 
 Suis `${CLAUDE_PLUGIN_ROOT}/references/passe.md` avec l'axe `scroll-motion`. Ce qui suit précise l'axe.
 

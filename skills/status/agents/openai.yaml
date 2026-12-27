@@ -1,0 +1,7 @@
+# Réglages pour Codex. Claude Code ne lit pas ce fichier.
+interface:
+  display_name: "Pushup : statut"
+  short_description: "Où en est Pushup dans ce site"
+  default_prompt: "Où en est mon site ? Utilise $pushup:status."
+policy:
+  allow_implicit_invocation: false

@@ -102,10 +102,10 @@ figure img{display:block;width:100%;height:220px;object-fit:cover;object-positio
 </style></head><body><main>
 <p class="meta">Rapport Pushup · ${esc(new Date().toLocaleString('fr-FR'))} · branche ${esc(branche)}</p>
 <h1>Ce qui a changé sur ton site</h1>
-<p class="meta">Ambiance : ${esc(amb || '—')} · Axes : ${esc(axes || '—')}</p>
+<p class="meta">Ambiance : ${esc(amb || 'non précisée')} · Axes : ${esc(axes || 'aucun')}</p>
 <div class="notes">
-<div class="note"><span>Note de départ</span><b>${esc(depart ?? '—')}</b></div>
-<div class="note"><span>Note actuelle</span><b>${esc(actuelle ?? '—')}</b></div>
+<div class="note"><span>Note de départ</span><b>${esc(depart ?? '?')}</b></div>
+<div class="note"><span>Note actuelle</span><b>${esc(actuelle ?? '?')}</b></div>
 ${gain !== null ? `<div class="note gain"><span>Progression</span><b>${gain >= 0 ? '+' : ''}${gain}</b></div>` : ''}
 </div>
 <h2>Passes</h2>
